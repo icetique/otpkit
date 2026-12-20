@@ -23,26 +23,34 @@ import OSLog
 public actor RestAPIService: APIService {
     public nonisolated let baseURL: URL
     public nonisolated let dataLoader: URLDataLoader
+    public nonisolated let scheduleTimeZone: TimeZone?
 
     /// Creates a REST API client
     /// - Parameters:
     ///   - baseURL: Base URL of the API
     ///   - dataLoader: Network loader (defaults to `URLSession.shared`)
+    ///   - scheduleTimeZone: When set, OTP `date`/`time` query values are serialized in this zone.
     public init(
         baseURL: URL,
-        dataLoader: URLDataLoader = URLSession.shared
+        dataLoader: URLDataLoader = URLSession.shared,
+        scheduleTimeZone: TimeZone? = nil
     ) {
         self.baseURL = Self.normalizeBaseURL(baseURL)
         self.dataLoader = dataLoader
+        self.scheduleTimeZone = scheduleTimeZone
     }
 
     /// Fetches a trip plan using a `TripPlanRequest`
     public func fetchPlan(_ request: TripPlanRequest) async throws -> OTPResponse {
-        try await fetchPlan(
+        let wire = OTPTripTimeFormatting.wireDateAndTime(
+            for: request,
+            in: scheduleTimeZone ?? .autoupdatingCurrent
+        )
+        return try await fetchPlan(
             fromPlace: request.origin.formattedForAPI,
             toPlace: request.destination.formattedForAPI,
-            time: request.time.formattedTripTime,
-            date: request.date.formattedTripDate,
+            time: wire.time,
+            date: wire.date,
             mode: request.transportModesString,
             arriveBy: request.arriveBy,
             maxWalkDistance: request.maxWalkDistance,

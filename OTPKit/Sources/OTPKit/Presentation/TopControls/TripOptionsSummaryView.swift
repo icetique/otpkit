@@ -11,6 +11,8 @@ import SwiftUI
 /// that differ from defaults, similar to Apple Maps.
 struct TripOptionsSummaryView: View {
     @EnvironmentObject var tripPlannerVM: TripPlannerViewModel
+    @Environment(\.calendar) private var calendar
+    @Environment(\.timeZone) private var timeZone
 
     /// Action to perform when an option pill is tapped
     var onTapOption: () -> Void
@@ -116,8 +118,6 @@ struct TripOptionsSummaryView: View {
 
     /// Formats date and time into readable string
     private func formatTime(date: Date, time: Date) -> String {
-        let calendar = Calendar.current
-
         // Combine date and time components
         let dateComponents = calendar.dateComponents([.year, .month, .day], from: date)
         let timeComponents = calendar.dateComponents([.hour, .minute], from: time)
@@ -144,12 +144,14 @@ struct TripOptionsSummaryView: View {
         }
 
         // Otherwise show date and time
-        return Self.dateTimeFormatter.string(from: combinedDate)
+        var formatter = Self.dateTimeFormatter
+        formatter.timeZone = timeZone
+        return formatter.string(from: combinedDate)
     }
 
     /// Formats time only, respects user's locale (e.g., "3:30 PM" or "15:30")
     private func formatTimeOnly(_ time: Date) -> String {
-        Self.timeFormatter.string(from: time)
+        Formatters.formatDateToTime(time)
     }
 
     /// Formats walking distance for display

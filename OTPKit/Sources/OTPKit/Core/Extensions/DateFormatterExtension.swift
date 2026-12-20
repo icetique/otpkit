@@ -59,12 +59,22 @@ extension Date {
 
     /// The date as an OTP `date` query parameter (`MM-dd-yyyy`). Not for display.
     var formattedTripDate: String {
-        return DateFormatter.tripDateFormatter.string(from: self)
+        formattedTripDate(in: .autoupdatingCurrent)
     }
 
     /// The time as an OTP `time` query parameter (`h:mm a`). Not for display.
     var formattedTripTime: String {
-        return DateFormatter.tripTimeFormatter.string(from: self)
+        formattedTripTime(in: .autoupdatingCurrent)
+    }
+
+    /// OTP `date` query parameter in the given time zone.
+    func formattedTripDate(in timeZone: TimeZone) -> String {
+        OTPTripTimeFormatting.tripDateString(for: self, in: timeZone)
+    }
+
+    /// OTP `time` query parameter in the given time zone.
+    func formattedTripTime(in timeZone: TimeZone) -> String {
+        OTPTripTimeFormatting.tripTimeString(for: self, in: timeZone)
     }
 
 }

@@ -11,9 +11,18 @@ import SwiftUI
 struct TimeSelectionView: View {
     @Binding var selectedDate: Date
     @Binding var selectedTime: Date
+    var scheduleTimeZoneLabel: String?
 
     var body: some View {
         VStack(spacing: 12) {
+            if let scheduleTimeZoneLabel {
+                Text(scheduleTimeZoneLabel)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityLabel(scheduleTimeZoneLabel)
+            }
+
             DatePicker(
                 OTPLoc("time_selection.date", comment: "Date picker label"),
                 selection: $selectedDate,

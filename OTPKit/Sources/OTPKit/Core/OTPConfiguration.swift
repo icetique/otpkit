@@ -24,18 +24,30 @@ public struct OTPConfiguration {
     /// Search results will be strictly limited to this region.
     public let searchRegion: MKCoordinateRegion
 
+    /// Optional service-area time zone for trip-planning pickers, OTP requests, and clock display.
+    /// When `nil`, OTPKit uses the device time zone (existing behavior).
+    public let scheduleTimeZone: TimeZone?
+
+    /// Short label shown beside the date/time picker when `scheduleTimeZone` differs from the device zone
+    /// (for example "Cyprus time").
+    public let scheduleTimeZoneLabel: String?
+
     public init(
         otpServerURL: URL,
         // An explicit list, not `allCases`: new framework modes (like .bikeRental, which
         // needs backend rental support) must be opted into by hosts, never inherited.
         enabledTransportModes: [TransportMode] = [.transit, .walk, .bike, .car],
         themeConfiguration: OTPThemeConfiguration = OTPThemeConfiguration(),
-        searchRegion: MKCoordinateRegion
+        searchRegion: MKCoordinateRegion,
+        scheduleTimeZone: TimeZone? = nil,
+        scheduleTimeZoneLabel: String? = nil
     ) {
         self.otpServerURL = otpServerURL
         self.enabledTransportModes = enabledTransportModes
         self.themeConfiguration = themeConfiguration
         self.searchRegion = searchRegion
+        self.scheduleTimeZone = scheduleTimeZone
+        self.scheduleTimeZoneLabel = scheduleTimeZoneLabel
     }
 }
 

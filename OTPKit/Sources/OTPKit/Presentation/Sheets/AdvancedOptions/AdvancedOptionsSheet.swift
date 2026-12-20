@@ -62,7 +62,10 @@ private extension AdvancedOptionsSheet {
             if tripPlannerVM.timePreference.requiresTimeSelection {
                 TimeSelectionView(
                     selectedDate: $selectedDate,
-                    selectedTime: $selectedTime
+                    selectedTime: $selectedTime,
+                    scheduleTimeZoneLabel: tripPlannerVM.config.showsScheduleTimeZoneLabel
+                        ? tripPlannerVM.config.scheduleTimeZoneLabel
+                        : nil
                 )
             }
         }

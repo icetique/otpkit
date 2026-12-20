@@ -62,6 +62,8 @@ public class TripPlanner {
             notificationCenter: notificationCenter
         )
 
+        Formatters.setScheduleDisplayTimeZone(otpConfig.effectiveScheduleTimeZone)
+
         // TODO: this class should be the one that owns notification sending so that
         // it can be used as the object to remove observers later if needed
     }
@@ -118,9 +120,13 @@ public class TripPlanner {
             chrome: chrome,
             onClose: onClose)
 
+        let scheduleTimeZone = viewModel.config.effectiveScheduleTimeZone
+
         return view
             .environment(\.otpTheme, viewModel.config.themeConfiguration)
             .environment(\.otpSearchRegion, viewModel.config.searchRegion)
+            .environment(\.timeZone, scheduleTimeZone)
+            .environment(\.calendar, Calendar.otpGregorian(in: scheduleTimeZone))
             .environmentObject(mapCoordinator)
             .environmentObject(viewModel)
     }

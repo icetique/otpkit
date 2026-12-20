@@ -11,6 +11,13 @@ import SwiftUI
 class Formatters {
     private static let shared = Formatters()
 
+    /// When set, itinerary and leg clock times format in this zone instead of the device zone.
+  static func setScheduleDisplayTimeZone(_ timeZone: TimeZone) {
+        shared.displayTimeZone = timeZone
+    }
+
+    private var displayTimeZone: TimeZone = .autoupdatingCurrent
+
     // MARK: - Duration Formatting
 
     private lazy var durationFormatter: DateComponentsFormatter = {
@@ -109,6 +116,13 @@ class Formatters {
     }()
 
     static func formatDateToTime(_ date: Date) -> String {
-        shared.timeFormatter.string(from: date)
+        shared.ensureTimeFormatterMatchesDisplayZone()
+        return shared.timeFormatter.string(from: date)
+    }
+
+    private func ensureTimeFormatterMatchesDisplayZone() {
+        if timeFormatter.timeZone.identifier != displayTimeZone.identifier {
+            timeFormatter.timeZone = displayTimeZone
+        }
     }
 }
