@@ -96,6 +96,9 @@
 "advanced_options.wheelchair_accessible_label" = "Διαδρομές προσβάσιμες με αναπηρικό αμαξίδιο";
 "advanced_options.wheelchair_toggle_hint" = "Κάντε εναλλαγή για να βρείτε διαδρομές κατάλληλες για συσκευές κινητικότητας";
 "advanced_options.wheelchair_footer" = "Βρείτε διαδρομές κατάλληλες για συσκευές κινητικότητας και αναπηρικά αμαξίδια";
+"advanced_options.minimize_transfers" = "Λιγότερες μετεπιβιβάσεις";
+"advanced_options.minimize_transfers_label" = "Λιγότερες μετεπιβιβάσεις στα δρομολόγια";
+"advanced_options.minimize_transfers_hint" = "Ενεργοποιήστε για να προτιμώνται διαδρομές με λιγότερες μετεπιβιβάσεις";
 "advanced_options.max_walking_distance" = "Μέγιστη απόσταση με τα πόδια";
 "advanced_options.cancel" = "Ακύρωση";
 "advanced_options.done" = "Τέλος";

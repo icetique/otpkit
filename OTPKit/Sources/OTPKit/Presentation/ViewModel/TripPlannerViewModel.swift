@@ -66,6 +66,15 @@ public class TripPlannerViewModel: ObservableObject {
         }
     }
 
+    /// BusCyprus-style minimize transfers (REST `transferPenalty` when enabled).
+    @Published var minimizeTransfers: Bool = false {
+        didSet {
+            if isInitializationComplete {
+                saveTripOptions()
+            }
+        }
+    }
+
     /// Loading state for API calls
     @Published var isLoading = false
 
@@ -124,6 +133,7 @@ public class TripPlannerViewModel: ObservableObject {
             self.isWheelchairAccessible = savedOptions.isWheelchairAccessible
             self.maxWalkingDistance = savedOptions.maxWalkingDistance
             self.routePreference = savedOptions.routePreference
+            self.minimizeTransfers = savedOptions.minimizeTransfers
         }
 
         // Mark initialization as complete to enable saving
@@ -219,6 +229,10 @@ public class TripPlannerViewModel: ObservableObject {
         let (requestDate, requestTime) = getRequestDateTime()
 
         // Create trip plan request
+        let transferPenalty: Int? = config.showsMinimizeTransfersOption && minimizeTransfers
+            ? TripPlanRequest.minimizeTransfersTransferPenaltySeconds
+            : nil
+
         let request = TripPlanRequest(
             origin: origin.coordinate,
             destination: destination.coordinate,
@@ -228,7 +242,8 @@ public class TripPlannerViewModel: ObservableObject {
             maxWalkDistance: maxWalkingDistance.meters,
             wheelchairAccessible: isWheelchairAccessible,
             arriveBy: timePreference == .arriveBy,
-            viaPoint: viaPoint
+            viaPoint: viaPoint,
+            transferPenalty: transferPenalty
         )
 
         // Start loading state
@@ -394,7 +409,8 @@ public class TripPlannerViewModel: ObservableObject {
         let options = TripOptions(
             isWheelchairAccessible: isWheelchairAccessible,
             maxWalkingDistance: maxWalkingDistance,
-            routePreference: routePreference
+            routePreference: routePreference,
+            minimizeTransfers: minimizeTransfers
         )
         // UserDefaults is thread-safe, use background task to avoid blocking main thread
         Task.detached(priority: .background) {
@@ -444,11 +460,13 @@ public class TripPlannerViewModel: ObservableObject {
             isWheelchairAccessible = savedOptions.isWheelchairAccessible
             maxWalkingDistance = savedOptions.maxWalkingDistance
             routePreference = savedOptions.routePreference
+            minimizeTransfers = savedOptions.minimizeTransfers
         } else {
             // No saved options, use factory defaults
             isWheelchairAccessible = false
             maxWalkingDistance = .oneMile
             routePreference = .fastestTrip
+            minimizeTransfers = false
         }
 
         // Dismiss any active sheets

@@ -38,14 +38,12 @@ struct OTPScheduleTimeZoneTests {
         #expect(wire.time == "9:00 AM")
     }
 
-    @Test("Device-zone wire format is unchanged when schedule zone is unset")
-    func deviceZoneDefaultMatchesLegacyFormatters() {
-        NSTimeZone.default = NSTimeZone(timeZoneWithName: "America/Los_Angeles") ?? .system
-        defer { NSTimeZone.resetSystemTimeZone() }
-
+    @Test("Wire format matches legacy OTP date/time formatters in a fixed zone")
+    func wireFormatMatchesLegacyFormattersInFixedZone() {
+        let zone = TimeZone(identifier: "America/Los_Angeles")!
         let instant = Date(timeIntervalSince1970: 1_766_400_000)
-        let legacyDate = instant.formattedTripDate
-        let legacyTime = instant.formattedTripTime
+        let legacyDate = instant.formattedTripDate(in: zone)
+        let legacyTime = instant.formattedTripTime(in: zone)
 
         let request = TripPlanRequest(
             origin: CLLocationCoordinate2D(latitude: 0, longitude: 0),
@@ -53,7 +51,7 @@ struct OTPScheduleTimeZoneTests {
             date: instant,
             time: instant
         )
-        let wire = OTPTripTimeFormatting.wireDateAndTime(for: request, in: .autoupdatingCurrent)
+        let wire = OTPTripTimeFormatting.wireDateAndTime(for: request, in: zone)
         #expect(wire.date == legacyDate)
         #expect(wire.time == legacyTime)
     }

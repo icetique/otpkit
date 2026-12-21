@@ -32,6 +32,10 @@ public struct OTPConfiguration {
     /// (for example "Cyprus time").
     public let scheduleTimeZoneLabel: String?
 
+    /// When true, trip options include a persisted "Minimize Transfers" toggle that adds
+    /// `transferPenalty` on OTP 1.x REST `/plan` requests.
+    public let showsMinimizeTransfersOption: Bool
+
     public init(
         otpServerURL: URL,
         // An explicit list, not `allCases`: new framework modes (like .bikeRental, which
@@ -40,7 +44,8 @@ public struct OTPConfiguration {
         themeConfiguration: OTPThemeConfiguration = OTPThemeConfiguration(),
         searchRegion: MKCoordinateRegion,
         scheduleTimeZone: TimeZone? = nil,
-        scheduleTimeZoneLabel: String? = nil
+        scheduleTimeZoneLabel: String? = nil,
+        showsMinimizeTransfersOption: Bool = false
     ) {
         self.otpServerURL = otpServerURL
         self.enabledTransportModes = enabledTransportModes
@@ -48,6 +53,7 @@ public struct OTPConfiguration {
         self.searchRegion = searchRegion
         self.scheduleTimeZone = scheduleTimeZone
         self.scheduleTimeZoneLabel = scheduleTimeZoneLabel
+        self.showsMinimizeTransfersOption = showsMinimizeTransfersOption
     }
 }
 

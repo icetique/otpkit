@@ -97,13 +97,15 @@ enum TestFixtures {
         serverURL: URL = URL(string: "https://otp.example.com")!,
         enabledModes: [TransportMode] = [.transit, .walk],
         theme: OTPThemeConfiguration? = nil,
-        searchRegion: MKCoordinateRegion? = nil
+        searchRegion: MKCoordinateRegion? = nil,
+        showsMinimizeTransfersOption: Bool = false
     ) -> OTPConfiguration {
         OTPConfiguration(
             otpServerURL: serverURL,
             enabledTransportModes: enabledModes,
             themeConfiguration: theme ?? OTPThemeConfiguration(),
-            searchRegion: searchRegion ?? seattleRegion
+            searchRegion: searchRegion ?? seattleRegion,
+            showsMinimizeTransfersOption: showsMinimizeTransfersOption
         )
     }
 

@@ -42,6 +42,7 @@ struct TripPlannerViewModelTests {
 
     func createViewModel(
         enabledModes: [TransportMode] = [.transit, .walk, .bike],
+        showsMinimizeTransfersOption: Bool = false,
         mockAPIService: TestFixtures.MockAPIService? = nil,
         notificationCenter: NotificationCenter = .default
     ) -> TripPlannerViewModel {
@@ -50,8 +51,12 @@ struct TripPlannerViewModelTests {
         defaults.removeObject(forKey: "OTPKit.TripOptions.wheelchairAccessible")
         defaults.removeObject(forKey: "OTPKit.TripOptions.maxWalkingDistance")
         defaults.removeObject(forKey: "OTPKit.TripOptions.routePreference")
+        defaults.removeObject(forKey: "OTPKit.TripOptions.minimizeTransfers")
 
-        let config = TestFixtures.makeOTPConfiguration(enabledModes: enabledModes)
+        let config = TestFixtures.makeOTPConfiguration(
+            enabledModes: enabledModes,
+            showsMinimizeTransfersOption: showsMinimizeTransfersOption
+        )
 
         let apiService = mockAPIService ?? TestFixtures.MockAPIService()
         let mapProvider = MockMapProvider()
@@ -436,6 +441,38 @@ struct TripPlannerViewModelTests {
         #expect(mockAPIService.lastRequest?.wheelchairAccessible == true)
     }
 
+    @Test("planTrip omits transferPenalty when minimize transfers is off")
+    func planTripOmitsTransferPenaltyWhenOff() async throws {
+        let mockAPIService = TestFixtures.MockAPIService()
+        mockAPIService.mockResponse = TestHelpers.response(with: [])
+
+        let viewModel = createViewModel(showsMinimizeTransfersOption: true, mockAPIService: mockAPIService)
+        viewModel.selectedOrigin = TestHelpers.location(title: "Origin")
+        viewModel.selectedDestination = TestHelpers.location(title: "Destination")
+        viewModel.minimizeTransfers = false
+
+        viewModel.planTrip()
+        await waitForLoadingComplete(viewModel)
+
+        #expect(mockAPIService.lastRequest?.transferPenalty == nil)
+    }
+
+    @Test("planTrip sets transferPenalty when minimize transfers is on")
+    func planTripSetsTransferPenaltyWhenOn() async throws {
+        let mockAPIService = TestFixtures.MockAPIService()
+        mockAPIService.mockResponse = TestHelpers.response(with: [])
+
+        let viewModel = createViewModel(showsMinimizeTransfersOption: true, mockAPIService: mockAPIService)
+        viewModel.selectedOrigin = TestHelpers.location(title: "Origin")
+        viewModel.selectedDestination = TestHelpers.location(title: "Destination")
+        viewModel.minimizeTransfers = true
+
+        viewModel.planTrip()
+        await waitForLoadingComplete(viewModel)
+
+        #expect(mockAPIService.lastRequest?.transferPenalty == TripPlanRequest.minimizeTransfersTransferPenaltySeconds)
+    }
+
     @Test("planTrip uses maxWalkDistance setting")
     func planTripUsesMaxWalkDistance() async throws {
         let mockAPIService = TestFixtures.MockAPIService()
@@ -743,6 +780,7 @@ struct TripPlannerViewModelTests {
         defaults.removeObject(forKey: "OTPKit.TripOptions.wheelchairAccessible")
         defaults.removeObject(forKey: "OTPKit.TripOptions.maxWalkingDistance")
         defaults.removeObject(forKey: "OTPKit.TripOptions.routePreference")
+        defaults.removeObject(forKey: "OTPKit.TripOptions.minimizeTransfers")
 
         // Reset
         viewModel.resetTripPlanner()

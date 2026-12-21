@@ -85,6 +85,17 @@ struct TripOptionsSummaryView: View {
             ))
         }
 
+        if tripPlannerVM.config.showsMinimizeTransfersOption, tripPlannerVM.minimizeTransfers {
+            summaries.append(OptionSummary(
+                id: "minimizeTransfers",
+                icon: "arrow.triangle.swap",
+                text: OTPLoc(
+                    "advanced_options.minimize_transfers",
+                    comment: "Pill shown when minimize transfers is on"
+                )
+            ))
+        }
+
         // Walking Distance
         if tripPlannerVM.maxWalkingDistance != .oneMile {
             summaries.append(OptionSummary(

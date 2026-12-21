@@ -40,6 +40,12 @@ public struct TripPlanRequest: Codable, Hashable {
     /// transit mode in `transportModes` to route through a via point.
     public let viaPoint: CLLocationCoordinate2D?
 
+    /// Optional OTP 1.x REST `transferPenalty` (seconds). When `nil`, the parameter is omitted.
+    public let transferPenalty: Int?
+
+    /// Penalty seconds sent when the minimize-transfers trip option is enabled (matches BusCyprus Android).
+    public static let minimizeTransfersTransferPenaltySeconds = 600
+
     /// Creates a new trip plan request
     /// - Parameters:
     ///   - origin: The starting location coordinates
@@ -51,6 +57,7 @@ public struct TripPlanRequest: Codable, Hashable {
     ///   - wheelchairAccessible: Whether the route should be wheelchair accessible (defaults to false)
     ///   - arriveBy: Whether the time parameter refers to arrival time (defaults to false)
     ///   - viaPoint: An intermediate coordinate the trip must pass through (defaults to nil)
+    ///   - transferPenalty: OTP 1.x REST transfer penalty in seconds (defaults to nil)
     public init(
         origin: CLLocationCoordinate2D,
         destination: CLLocationCoordinate2D,
@@ -60,7 +67,8 @@ public struct TripPlanRequest: Codable, Hashable {
         maxWalkDistance: Int = 1000,
         wheelchairAccessible: Bool = false,
         arriveBy: Bool = false,
-        viaPoint: CLLocationCoordinate2D? = nil
+        viaPoint: CLLocationCoordinate2D? = nil,
+        transferPenalty: Int? = nil
     ) {
         self.origin = origin
         self.destination = destination
@@ -71,6 +79,7 @@ public struct TripPlanRequest: Codable, Hashable {
         self.wheelchairAccessible = wheelchairAccessible
         self.arriveBy = arriveBy
         self.viaPoint = viaPoint
+        self.transferPenalty = transferPenalty
     }
 
     /// Converts the transport modes to the OTP 1.x REST `mode` parameter: wire tokens,
@@ -125,6 +134,7 @@ public struct TripPlanRequest: Codable, Hashable {
         hasher.combine(arriveBy)
         hasher.combine(viaPoint?.latitude)
         hasher.combine(viaPoint?.longitude)
+        hasher.combine(transferPenalty)
     }
 
     public static func == (lhs: TripPlanRequest, rhs: TripPlanRequest) -> Bool {
@@ -139,7 +149,8 @@ public struct TripPlanRequest: Codable, Hashable {
                lhs.wheelchairAccessible == rhs.wheelchairAccessible &&
                lhs.arriveBy == rhs.arriveBy &&
                lhs.viaPoint?.latitude == rhs.viaPoint?.latitude &&
-               lhs.viaPoint?.longitude == rhs.viaPoint?.longitude
+               lhs.viaPoint?.longitude == rhs.viaPoint?.longitude &&
+               lhs.transferPenalty == rhs.transferPenalty
     }
 }
 

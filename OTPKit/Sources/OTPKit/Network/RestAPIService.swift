@@ -55,6 +55,7 @@ public actor RestAPIService: APIService {
             arriveBy: request.arriveBy,
             maxWalkDistance: request.maxWalkDistance,
             wheelchair: request.wheelchairAccessible,
+            transferPenalty: request.transferPenalty,
             intermediatePlaces: request.viaPoint.map { [$0.formattedForAPI] } ?? []
         )
     }
@@ -69,6 +70,7 @@ public actor RestAPIService: APIService {
         arriveBy: Bool,
         maxWalkDistance: Int,
         wheelchair: Bool,
+        transferPenalty: Int? = nil,
         intermediatePlaces: [String] = []
     ) async throws -> OTPResponse {
         var components = URLComponents(
@@ -87,6 +89,10 @@ public actor RestAPIService: APIService {
             .init(name: "wheelchair", value: wheelchair ? "true" : "false"),
             .init(name: "showIntermediateStops", value: "true")
         ]
+
+        if let transferPenalty {
+            components.queryItems?.append(.init(name: "transferPenalty", value: String(transferPenalty)))
+        }
 
         // OTP 1.x routes through each intermediatePlaces value ("lat,lon") in order.
         components.queryItems?.append(contentsOf: intermediatePlaces.map {
