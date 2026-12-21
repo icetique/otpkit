@@ -69,6 +69,9 @@ public struct Leg: Codable, Hashable {
     /// OTP GTFS trip id (`feed:trip`) for this transit leg, when the planner supplies it.
     public let tripId: String?
 
+    /// GTFS service day for this transit leg (`yyyy-MM-dd` in the agency schedule zone), when supplied.
+    public let serviceDate: String?
+
     /// Optional name of the transportation agency for this leg.
     public let agencyName: String?
 
@@ -129,6 +132,7 @@ public struct Leg: Codable, Hashable {
         route: String?,
         routeId: String? = nil,
         tripId: String? = nil,
+        serviceDate: String? = nil,
         agencyName: String?,
         from: Place,
         to: Place,
@@ -155,6 +159,7 @@ public struct Leg: Codable, Hashable {
         self.route = route
         self.routeId = routeId
         self.tripId = tripId
+        self.serviceDate = serviceDate
         self.agencyName = agencyName
         self.from = from
         self.to = to
@@ -189,6 +194,7 @@ public struct Leg: Codable, Hashable {
             route: leg1.route,
             routeId: leg1.routeId,
             tripId: leg1.tripId,
+            serviceDate: leg1.serviceDate,
             agencyName: leg1.agencyName,
             from: leg1.from,
             to: leg2.to,

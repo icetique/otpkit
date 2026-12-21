@@ -56,7 +56,7 @@ extension JSONDecoder {
 
 extension JSONEncoder {
     /// Encodes itineraries for notification payloads using OTP millisecond dates.
-    static func otpEncoder() -> JSONEncoder {
+    public static func otpEncoder() -> JSONEncoder {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .millisecondsSince1970
         return encoder
