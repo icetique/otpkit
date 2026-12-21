@@ -123,7 +123,7 @@ public class MapCoordinator: ObservableObject { // swiftlint:disable:this type_b
 
     private func postDisplayedItineraryChanged(_ itinerary: Itinerary?) {
         var userInfo: [AnyHashable: Any]?
-        if let itinerary, let data = try? JSONEncoder().encode(itinerary) {
+        if let itinerary, let data = try? JSONEncoder.otpEncoder().encode(itinerary) {
             userInfo = [Notifications.displayedItineraryKey: data]
         }
         notificationCenter.post(
