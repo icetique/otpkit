@@ -178,6 +178,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "下车站点";
+"leg.intermediate_stops.toggle" = "Show stops along this ride";
+"leg.intermediate_stops.summary" = "%d stops along route";
 "leg.stop_id" = "站点编号：%@";
 "leg.scheduled_at" = "预计 %@ 发车";
 "leg.arrives_at" = "%@ 到达";

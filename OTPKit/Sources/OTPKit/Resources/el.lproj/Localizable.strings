@@ -179,6 +179,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "Αποβίβαση στο";
+"leg.intermediate_stops.toggle" = "Εμφάνιση ενδιάμεσων στάσεων σε αυτό το δρομολόγιο";
+"leg.intermediate_stops.summary" = "%d στάσεις κατά μήκος της διαδρομής";
 "leg.stop_id" = "Κωδικός στάσης: %@";
 "leg.scheduled_at" = "Προγραμματισμένο στις %@";
 "leg.arrives_at" = "Άφιξη στις %@";
