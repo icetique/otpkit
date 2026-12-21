@@ -53,7 +53,7 @@ public class TripPlanner {
         self.otpConfig = otpConfig
         self.apiService = apiService
         self.mapProvider = mapProvider
-        self.mapCoordinator = MapCoordinator(mapProvider: mapProvider)
+        self.mapCoordinator = MapCoordinator(mapProvider: mapProvider, notificationCenter: notificationCenter)
         self.notificationCenter = notificationCenter
         self.viewModel = TripPlannerViewModel(
             config: otpConfig,

@@ -33,4 +33,9 @@ public struct Notifications {
     public static let itineraryPreviewEnded = NSNotification.Name("org.onebusaway.otpkit.itineraryPreviewEnded")
     public static let tripStarted = NSNotification.Name("org.onebusaway.otpkit.tripStarted")
     public static let tripEnded = NSNotification.Name("org.onebusaway.otpkit.tripEnded")
+
+    /// Posted when an itinerary is shown on the map (`showItinerary`) or cleared (`clearRoute`).
+    /// `userInfo[displayedItineraryKey]` is JSON-encoded `Itinerary` data, or absent when cleared.
+    public static let displayedItineraryChanged = NSNotification.Name("org.onebusaway.otpkit.displayedItineraryChanged")
+    public static let displayedItineraryKey = "itineraryJSON"
 }

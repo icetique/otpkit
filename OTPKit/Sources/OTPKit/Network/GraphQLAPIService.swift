@@ -269,12 +269,14 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
             endTime
             mode
             route {
+              gtfsId
               shortName
               type
               color
               textColor
               agency { name }
             }
+            trip { gtfsId }
             from {
               name lon lat vertexType stop { gtfsId code }
               vehicleRentalStation { stationId }
