@@ -178,9 +178,9 @@
 "directions.start_navigation" = "Έναρξη πλοήγησης";
 
 /* Direction Legs */
-"leg.deboard_at" = "Αποβίβαση στο";
 "leg.intermediate_stops.toggle" = "Εμφάνιση ενδιάμεσων στάσεων σε αυτό το δρομολόγιο";
 "leg.intermediate_stops.summary" = "%d στάσεις κατά μήκος της διαδρομής";
+"leg.deboard_at" = "Αποβίβαση στο";
 "leg.stop_id" = "Κωδικός στάσης: %@";
 "leg.scheduled_at" = "Προγραμματισμένο στις %@";
 "leg.arrives_at" = "Άφιξη στις %@";
@@ -327,43 +327,3 @@
 "rail.ride_bike_to_fmt" = "Πήγαινε στο %@";
 "rail.drop_off_bike" = "Αφήστε το ποδήλατο";
 "rail.ride_distance_duration_fmt" = "%1$@, περίπου %2$@";
-
-"formatters.caption.departed" = "Αναχώρησε";
-
-"formatters.cardinal_adjective.northeast" = "Βορειοανατολικά";
-
-"formatters.cardinal_adjective.northwest" = "Βορειοδυτικά";
-
-"formatters.cardinal_adjective.southeast" = "Νοτιοανατολικά";
-
-"formatters.cardinal_adjective.southwest" = "Νοτιοδυτικά";
-
-"formatters.cardinal_direction.southeast" = "Νοτιοανατολικά";
-
-"formatters.cardinal_direction_abbrev.east" = "Α";
-
-"formatters.cardinal_direction_abbrev.south" = "Ν";
-
-"formatters.cardinal_direction_abbrev.west" = "Δ";
-
-"formatters.cardinal_direction_abbrev.southeast" = "ΝΑ";
-
-"more_controller.credits_row_title" = "Συντελεστές";
-
-"more_controller.tutorials" = "Οδηγοί χρήσης";
-
-"home_sheet.explore.title" = "Εξερεύνηση";
-
-"map_controller.center_user_location" = "Κεντράρισμα χάρτη στην τρέχουσα τοποθεσία";
-
-"map_status_view.zoom_in_for_stops" = "Κάντε μεγέθυνση για να δείτε στάσεις";
-
-"arrival_departure_filter.real_time_only" = "Μόνο ζωντανά";
-
-"stop_page.service_alert_fallback" = "Ειδοποίηση δικτύου";
-
-"stop_page.status.schedule_data" = "Προγραμματισμένο";
-
-"locationservices_alert_off.message" = "Ενεργοποιήστε την τοποθεσία για να βλέπετε τη θέση σας στον χάρτη και να βρίσκετε κοντινές στάσεις λεωφορείων.";
-
-"onboarding.location.benefit_map_body" = "Ανοίγετε την εφαρμογή με τον χάρτη κεντραρισμένο στη θέση σας — χωρίς αναζήτηση.";
