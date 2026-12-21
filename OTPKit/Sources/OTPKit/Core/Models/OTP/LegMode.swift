@@ -86,4 +86,10 @@ public extension Leg {
         }
         return legMode.displayName
     }
+
+    /// True when this leg is ridden on a transit vehicle. OTP's `transitLeg` flag covers
+    /// modes this client has no `LegMode` for; the mode covers a leg built without the flag.
+    var isTransitRide: Bool {
+        transitLeg == true || LegMode(otpMode: mode)?.isTransit == true
+    }
 }
