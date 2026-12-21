@@ -136,6 +136,63 @@ struct RestAPIServiceComprehensiveTests {
         #expect(urlString.contains("maxWalkDistance=1500"))
         #expect(urlString.contains("wheelchair=true"))
         #expect(urlString.contains("arriveBy=true"))
+        #expect(!urlString.contains("transferPenalty="))
+    }
+
+    @Test("fetchPlan omits transferPenalty by default")
+    func fetchPlanOmitsTransferPenaltyByDefault() async throws {
+        let mockLoader = MockDataLoader()
+        let fixtureData = Fixtures.loadData(file: "otp_response_success.json")
+        mockLoader.mockResponse(data: fixtureData)
+
+        let service = RestAPIService(
+            baseURL: URL(string: "https://otp.example.com")!,
+            dataLoader: mockLoader
+        )
+
+        let request = TripPlanRequest(
+            origin: CLLocationCoordinate2D(latitude: 47.6097, longitude: -122.3331),
+            destination: CLLocationCoordinate2D(latitude: 47.6154, longitude: -122.3208),
+            date: Date(),
+            time: Date()
+        )
+
+        _ = try await service.fetchPlan(request)
+
+        let urlString = mockLoader.lastRequest!.url!.absoluteString
+        #expect(!urlString.contains("transferPenalty="))
+    }
+
+    @Test("fetchPlan includes transferPenalty once when set")
+    func fetchPlanIncludesTransferPenaltyOnce() async throws {
+        let mockLoader = MockDataLoader()
+        let fixtureData = Fixtures.loadData(file: "otp_response_success.json")
+        mockLoader.mockResponse(data: fixtureData)
+
+        let service = RestAPIService(
+            baseURL: URL(string: "https://otp.example.com")!,
+            dataLoader: mockLoader
+        )
+
+        let request = TripPlanRequest(
+            origin: CLLocationCoordinate2D(latitude: 47.6097, longitude: -122.3331),
+            destination: CLLocationCoordinate2D(latitude: 47.6154, longitude: -122.3208),
+            date: Date(),
+            time: Date(),
+            transferPenalty: TripPlanRequest.minimizeTransfersTransferPenaltySeconds
+        )
+
+        _ = try await service.fetchPlan(request)
+
+        let urlString = mockLoader.lastRequest!.url!.absoluteString
+        let token = "transferPenalty=600"
+        var searchRange = urlString.startIndex..<urlString.endIndex
+        var occurrenceCount = 0
+        while let found = urlString.range(of: token, range: searchRange) {
+            occurrenceCount += 1
+            searchRange = found.upperBound..<urlString.endIndex
+        }
+        #expect(occurrenceCount == 1)
     }
 
     @Test("fetchPlan with wheelchair accessible parameter")

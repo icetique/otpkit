@@ -96,6 +96,9 @@
 "advanced_options.wheelchair_accessible_label" = "Wheelchair accessible routes";
 "advanced_options.wheelchair_toggle_hint" = "Toggle to find routes suitable for mobility devices";
 "advanced_options.wheelchair_footer" = "Find routes suitable for mobility devices and wheelchairs";
+"advanced_options.minimize_transfers" = "Minimize Transfers";
+"advanced_options.minimize_transfers_label" = "Minimize transfers on trip plans";
+"advanced_options.minimize_transfers_hint" = "Toggle to favor routes with fewer transfers";
 "advanced_options.max_walking_distance" = "Maximum walking distance";
 "advanced_options.cancel" = "Cancel";
 "advanced_options.done" = "Done";

@@ -188,6 +188,7 @@ public final class UserDefaultsServices {
     private let wheelchairAccessibleKey = "OTPKit.TripOptions.wheelchairAccessible"
     private let maxWalkingDistanceKey = "OTPKit.TripOptions.maxWalkingDistance"
     private let routePreferenceKey = "OTPKit.TripOptions.routePreference"
+    private let minimizeTransfersKey = "OTPKit.TripOptions.minimizeTransfers"
 
     /// Loads saved trip options from UserDefaults
     /// Returns nil if no saved options exist
@@ -195,7 +196,8 @@ public final class UserDefaultsServices {
         // Check if any key exists, if not, return nil (first launch)
         guard userDefaults.object(forKey: wheelchairAccessibleKey) != nil ||
               userDefaults.object(forKey: maxWalkingDistanceKey) != nil ||
-              userDefaults.object(forKey: routePreferenceKey) != nil else {
+              userDefaults.object(forKey: routePreferenceKey) != nil ||
+              userDefaults.object(forKey: minimizeTransfersKey) != nil else {
             return nil
         }
 
@@ -206,11 +208,13 @@ public final class UserDefaultsServices {
 
         let routePreferenceRawValue = userDefaults.string(forKey: routePreferenceKey) ?? RoutePreference.fastestTrip.rawValue
         let routePreference = RoutePreference(rawValue: routePreferenceRawValue) ?? .fastestTrip
+        let minimizeTransfers = userDefaults.bool(forKey: minimizeTransfersKey)
 
         return TripOptions(
             isWheelchairAccessible: wheelchairAccessible,
             maxWalkingDistance: walkingDistance,
-            routePreference: routePreference
+            routePreference: routePreference,
+            minimizeTransfers: minimizeTransfers
         )
     }
 
@@ -219,6 +223,7 @@ public final class UserDefaultsServices {
         userDefaults.set(options.isWheelchairAccessible, forKey: wheelchairAccessibleKey)
         userDefaults.set(options.maxWalkingDistance.rawValue, forKey: maxWalkingDistanceKey)
         userDefaults.set(options.routePreference.rawValue, forKey: routePreferenceKey)
+        userDefaults.set(options.minimizeTransfers, forKey: minimizeTransfersKey)
     }
 
     // MARK: - User Defaults Utils
@@ -229,6 +234,7 @@ public final class UserDefaultsServices {
         userDefaults.removeObject(forKey: wheelchairAccessibleKey)
         userDefaults.removeObject(forKey: maxWalkingDistanceKey)
         userDefaults.removeObject(forKey: routePreferenceKey)
+        userDefaults.removeObject(forKey: minimizeTransfersKey)
     }
 }
 
@@ -247,13 +253,18 @@ public struct TripOptions: Sendable {
     /// Route optimization preference (fastest vs fewest transfers)
     public let routePreference: RoutePreference
 
+    /// When true, REST trip plans include `transferPenalty` (see `TripPlanRequest.minimizeTransfersTransferPenaltySeconds`).
+    public let minimizeTransfers: Bool
+
     public init(
         isWheelchairAccessible: Bool,
         maxWalkingDistance: WalkingDistance,
-        routePreference: RoutePreference
+        routePreference: RoutePreference,
+        minimizeTransfers: Bool = false
     ) {
         self.isWheelchairAccessible = isWheelchairAccessible
         self.maxWalkingDistance = maxWalkingDistance
         self.routePreference = routePreference
+        self.minimizeTransfers = minimizeTransfers
     }
 }

@@ -21,6 +21,9 @@ struct AdvancedOptionsSheet: View {
         NavigationStack {
             Form {
                 departureTimeSection
+                if tripPlannerVM.config.showsMinimizeTransfersOption {
+                    minimizeTransfersSection
+                }
                 accessibilitySection
                 routeOptimizationSection
                 walkingDistanceSection
@@ -68,6 +71,42 @@ private extension AdvancedOptionsSheet {
                         : nil
                 )
             }
+        }
+    }
+
+    var minimizeTransfersSection: some View {
+        Section {
+            HStack {
+                Image(systemName: "arrow.triangle.swap")
+                    .foregroundColor(theme.primaryColor)
+                    .frame(width: 24)
+
+                Text(
+                    OTPLoc(
+                        "advanced_options.minimize_transfers",
+                        comment: "Minimize transfers toggle label"
+                    )
+                )
+
+                Spacer()
+
+                Toggle("", isOn: $tripPlannerVM.minimizeTransfers)
+                    .labelsHidden()
+                    .tint(theme.primaryColor)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(
+                OTPLoc(
+                    "advanced_options.minimize_transfers_label",
+                    comment: "Accessibility label for minimize transfers toggle"
+                )
+            )
+            .accessibilityHint(
+                OTPLoc(
+                    "advanced_options.minimize_transfers_hint",
+                    comment: "Accessibility hint for minimize transfers toggle"
+                )
+            )
         }
     }
 
