@@ -179,6 +179,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "Выйдите на";
+"leg.intermediate_stops.toggle" = "Show stops along this ride";
+"leg.intermediate_stops.summary" = "%d stops along route";
 "leg.stop_id" = "Код остановки: %@";
 "leg.scheduled_at" = "По расписанию в %@";
 "leg.arrives_at" = "Прибытие в %@";

@@ -179,6 +179,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "하차 정류장";
+"leg.intermediate_stops.toggle" = "Show stops along this ride";
+"leg.intermediate_stops.summary" = "%d stops along route";
 "leg.stop_id" = "정류장 ID: %@";
 "leg.scheduled_at" = "%@ 출발 예정";
 "leg.arrives_at" = "%@ 도착";

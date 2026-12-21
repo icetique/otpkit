@@ -9,6 +9,7 @@ import SwiftUI
 
 struct DirectionLegVehicleView: View {
     let leg: Leg
+    @State private var showIntermediateStops = false
 
     var body: some View {
         HStack {
@@ -50,6 +51,11 @@ struct DirectionLegVehicleView: View {
                 }
                 .padding(.bottom, 4)
 
+                if let intermediateStops = leg.intermediateStops, !intermediateStops.isEmpty {
+                    intermediateStopsSection(stops: intermediateStops)
+                        .padding(.bottom, 4)
+                }
+
                 // Alighting section
                 DirectionLegContainerView {
                     // Empty space to align with the route badge
@@ -89,6 +95,51 @@ struct DirectionLegVehicleView: View {
             Color.green
         } else {
             Color.pink
+        }
+    }
+
+    @ViewBuilder
+    private func intermediateStopsSection(stops: [Place]) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Button(action: { showIntermediateStops.toggle() }, label: {
+                Image(systemName: showIntermediateStops ? "chevron.down.circle.fill" : "chevron.right.circle.fill")
+                    .font(.system(size: 20))
+                    .foregroundColor(.blue)
+            })
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                OTPLoc(
+                    "leg.intermediate_stops.toggle",
+                    comment: "Accessibility label for expanding the list of intermediate transit stops on a leg"
+                )
+            )
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(
+                    OTPLoc(
+                        "leg.intermediate_stops.summary",
+                        comment: "Summary above intermediate transit stops on a leg; argument is the stop count",
+                        stops.count
+                    )
+                )
+                .font(.subheadline.weight(.semibold))
+
+                if showIntermediateStops {
+                    VStack(alignment: .leading, spacing: 7) {
+                        ForEach(Array(stops.enumerated()), id: \.offset) { _, stop in
+                            Text(stop.name)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.leading, 12)
+                    .overlay(alignment: .leading) {
+                        Rectangle()
+                            .fill((leg.routeUIColor ?? Color(.systemGray3)).opacity(0.4))
+                            .frame(width: 2)
+                    }
+                }
+            }
         }
     }
 

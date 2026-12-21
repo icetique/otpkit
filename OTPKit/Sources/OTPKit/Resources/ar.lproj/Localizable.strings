@@ -179,6 +179,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "انزل عند";
+"leg.intermediate_stops.toggle" = "Show stops along this ride";
+"leg.intermediate_stops.summary" = "%d stops along route";
 "leg.stop_id" = "معرّف المحطة: %@";
 "leg.scheduled_at" = "المُجدول في %@";
 "leg.arrives_at" = "يصل في %@";

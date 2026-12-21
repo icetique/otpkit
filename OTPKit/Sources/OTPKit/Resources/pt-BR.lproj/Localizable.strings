@@ -179,6 +179,8 @@
 
 /* Direction Legs */
 "leg.deboard_at" = "Desembarque em";
+"leg.intermediate_stops.toggle" = "Show stops along this ride";
+"leg.intermediate_stops.summary" = "%d stops along route";
 "leg.stop_id" = "ID da parada: %@";
 "leg.scheduled_at" = "Previsto para %@";
 "leg.arrives_at" = "Chega às %@";
