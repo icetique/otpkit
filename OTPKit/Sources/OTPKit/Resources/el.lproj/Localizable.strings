@@ -1,0 +1,367 @@
+/*
+ Localizable.strings (Base)
+ */
+
+/* Test */
+
+
+/* Titles */
+"error.network.title" = "Σφάλμα δικτύου";
+"error.trip_planning.title" = "Σφάλμα προγραμματισμού ταξιδιού";
+
+/* Messages */
+"error.api.message" = "Σφάλμα API: %@";
+"error.trip_planning.message" = "Ο προγραμματισμός του ταξιδιού απέτυχε: %@";
+"error.missing_locations.message" = "Επιλέξτε και τις τοποθεσίες προέλευσης και προορισμού.";
+"error.unknown" = "Παρουσιάστηκε άγνωστο σφάλμα.";
+
+/* Planning */
+"error.system_error" = "Δεν μπορούσαμε να προγραμματίσουμε το ταξίδι σας αυτήν τη στιγμή. Δοκιμάστε ξανά.";
+"error.graph_unavailable" = "Ο προγραμματισμός ταξιδιού δεν είναι προσωρινά διαθέσιμος. Προσπαθήστε ξανά σύντομα.";
+"error.outside_bounds" = "Αυτή η τοποθεσία δεν υποστηρίζεται ακόμα.";
+"error.path_not_found" = "Δεν υπάρχει διαθέσιμη διαδρομή για αυτό το ταξίδι.";
+"error.no_transit_times" = "Δεν υπάρχουν διαθέσιμες επιλογές συγκοινωνίας αυτήν τη στιγμή.";
+"error.request_timeout" = "Αυτό κράτησε περισσότερο από το αναμενόμενο. Δοκιμάστε ξανά.";
+"error.bogus_parameter" = "Κάτι πήγε στραβά με το αίτημα. Δοκιμάστε ξανά.";
+
+/* Geocoding */
+"error.geocode_from_not_found" = "Δεν μπορέσαμε να βρούμε την τοποθεσία εκκίνησης.";
+"error.geocode_to_not_found" = "Δεν μπορέσαμε να βρούμε τον προορισμό.";
+"error.geocode_from_to_not_found" = "Δεν μπορούσαμε να βρούμε ούτε την αφετηρία ούτε τον προορισμό.";
+"error.geocode_from_ambiguous" = "Η τοποθεσία εκκίνησης δεν είναι ξεκάθαρη. Δοκιμάστε να γίνετε πιο συγκεκριμένοι.";
+"error.geocode_to_ambiguous" = "Ο προορισμός δεν είναι ξεκάθαρος. Δοκιμάστε να γίνετε πιο συγκεκριμένοι.";
+"error.geocode_from_to_ambiguous" = "Και οι δύο τοποθεσίες χρειάζονται περισσότερες λεπτομέρειες. Δοκιμάστε να τις διευκρινίσετε.";
+
+/* Validation */
+"error.too_close" = "Η αφετηρία και ο προορισμός είναι πολύ κοντά.";
+"error.location_not_accessible" = "Αυτή η διαδρομή δεν είναι προσβάσιμη με την επιλεγμένη επιλογή.";
+
+/* Triangle routing (advanced) */
+"error.underspecified_triangle" = "Ορισμένες επιλογές διαδρομής λείπουν.";
+"error.triangle_not_affine" = "Οι επιλεγμένες επιλογές διαδρομής δεν συνεργάζονται.";
+"error.triangle_optimize_type_not_set" = "Επιλέξτε μια προτίμηση διαδρομής.";
+"error.triangle_values_not_set" = "Προσαρμόστε τις προτιμήσεις διαδρομής.";
+
+/* Map */
+"map.destination" = "Προορισμός";
+
+/* Loading */
+"loading.planning_trip" = "Σχεδιάζουμε τη διαδρομή σας...";
+
+/* Time Selection */
+"time_selection.title" = "Επιλογή χρόνου";
+"time_selection.date" = "Ημερομηνία";
+"time_selection.time" = "Ώρα";
+"time_selection.select_date_accessibility" = "Επιλέξτε ημερομηνία αναχώρησης";
+"time_selection.select_time_accessibility" = "Επιλέξτε την ώρα αναχώρησης";
+
+/* Time Preference */
+"time_preference.leave_now_title" = "Φύγετε τώρα";
+"time_preference.depart_at_title" = "Αναχώρηση στις";
+"time_preference.arrive_by_title" = "Άφιξη έως";
+"time_preference.leave_now_desc" = "Ξεκινήστε αμέσως το ταξίδι σας";
+"time_preference.depart_at_desc" = "Φύγετε στην επιλεγμένη ώρα";
+"time_preference.arrive_by_desc" = "Φτάστε έως την επιλεγμένη ώρα";
+
+/* Route Preference */
+"route_preference.fastest_trip_title" = "Το πιο γρήγορο ταξίδι";
+"route_preference.fewest_transfers_title" = "Λιγότερες αλλαγές";
+"route_preference.fastest_trip_desc" = "Δώστε προτεραιότητα στον συντομότερο χρόνο ταξιδιού";
+"route_preference.fewest_transfers_desc" = "Ελαχιστοποιήστε τον αριθμό των συνδέσεων";
+
+/* Search Bar */
+"search_bar.placeholder" = "Αναζήτηση τοποθεσιών";
+
+/* Trip Results */
+"trip_results.no_trips_found" = "Δεν βρέθηκαν ταξίδια";
+
+/* Trip Preview */
+"trip_preview.depart_label" = "Αναχώρηση:";
+"trip_preview.arrive_label" = "Άφιξη:";
+
+/* Option Row */
+"option_row.selected_hint" = "Επιλεγμένο";
+"option_row.tap_to_select_hint" = "Πατήστε για να επιλέξετε";
+"option_row.preview_section" = "Πρεμιέρα";
+"option_row.fastest_trip_title" = "Το πιο γρήγορο ταξίδι";
+"option_row.fastest_trip_desc" = "Δώστε προτεραιότητα στον συντομότερο χρόνο ταξιδιού";
+"option_row.fewest_transfers_title" = "Λιγότερες αλλαγές";
+"option_row.fewest_transfers_desc" = "Ελαχιστοποιήστε τον αριθμό των συνδέσεων";
+
+/* Advanced Options */
+"advanced_options.departure_time_title" = "Ωρα αναχώρησης";
+"advanced_options.route_optimization_title" = "Βελτιστοποίηση διαδρομής";
+"advanced_options.walking_distance_title" = "Απόσταση Περπάτημα";
+"advanced_options.wheelchair_accessible" = "Προσβάσιμο σε αναπηρικό αμαξίδιο";
+"advanced_options.wheelchair_accessible_label" = "Διαδρομές προσβάσιμες με αναπηρικό αμαξίδιο";
+"advanced_options.wheelchair_toggle_hint" = "Κάντε εναλλαγή για να βρείτε διαδρομές κατάλληλες για συσκευές κινητικότητας";
+"advanced_options.wheelchair_footer" = "Βρείτε διαδρομές κατάλληλες για συσκευές κινητικότητας και αναπηρικά αμαξίδια";
+"advanced_options.max_walking_distance" = "Μέγιστη απόσταση με τα πόδια";
+"advanced_options.cancel" = "Ακύρωση";
+"advanced_options.done" = "Τέλος";
+"advanced_options.cancel_accessibility" = "Ακύρωση σύνθετων επιλογών";
+"advanced_options.save_accessibility" = "Αποθήκευση προηγμένων επιλογών";
+
+/* Bottom Controls */
+"bottom.from" = "Από";
+"bottom.to" = "Προς";
+"bottom.current_location" = "Τρέχουσα τοποθεσία";
+"bottom.choose_destination" = "Επιλέξτε προορισμό";
+"bottom.options" = "Επιλογές";
+"bottom.advanced_options" = "Επιλογές δρομολογίου";
+
+// MARK: - Itinerary
+"itinerary.summary" = "Αναχωρεί στις %@; διάρκεια: %@";
+
+/* Common */
+"common.cancel" = "Ακύρωση";
+"common.close" = "Κλείσιμο";
+"common.delete" = "Διαγραφή";
+"common.more" = "Περισσότερα";
+"common.unknown_location" = "Αγνωστος";
+"common.error" = "Σφάλμα";
+"common.generic_error" = "Προέκυψε σφάλμα";
+
+/* Trip Planner */
+"trip_planner.title" = "Σχεδιασμός διαδρομής";
+"trip_planner.find_routes" = "Εύρεση διαδρομών";
+"trip_planner.go" = "Μετάβαση";
+
+/* Location Picker */
+"location_picker.choose_start" = "Επιλέξτε Έναρξη";
+"location_picker.choose_destination" = "Επιλέξτε Προορισμός";
+"location_picker.current_location_title" = "Τρέχουσα τοποθεσία";
+"location_picker.current_location_subtitle" = "Χρησιμοποιήστε την τρέχουσα τοποθεσία σας GPS";
+"location_picker.gps_location_subtitle" = "Η τρέχουσα τοποθεσία σας GPS";
+"location_picker.favorites_title" = "Αγαπημένα";
+"location_picker.favorites_subtitle" = "Επιλέξτε από τα αποθηκευμένα μέρη σας";
+"location_picker.recents_title" = "Πρόσφατα";
+"location_picker.recents_subtitle" = "Δείτε τις πρόσφατες τοποθεσίες σας";
+
+/* Search */
+"search.searching" = "Αναζήτηση…";
+"search.no_results_title" = "Δεν βρέθηκαν αποτελέσματα";
+"search.no_results_message" = "Δοκιμάστε να αναζητήσετε διαφορετική τοποθεσία";
+
+/* Current Location Button */
+"current_location.getting" = "Λήψη τοποθεσίας...";
+"current_location.access_denied" = "Δεν επιτρέπεται η πρόσβαση στην τοποθεσία";
+"current_location.unavailable" = "Η τοποθεσία δεν είναι διαθέσιμη";
+"current_location.use_current" = "Χρησιμοποιήστε την τρέχουσα τοποθεσία";
+"current_location.getting_subtitle" = "Περιμένετε μέχρι να λάβουμε την τοποθεσία σας";
+"current_location.enable_in_settings" = "Ενεργοποιήστε την πρόσβαση τοποθεσίας στις Ρυθμίσεις";
+"current_location.unable_subtitle" = "Δεν είναι δυνατή η λήψη της τρέχουσας τοποθεσίας σας";
+"current_location.default_subtitle" = "Λάβετε οδηγίες από το σημείο που βρίσκεστε τώρα";
+
+/* Favorites */
+"favorites.title" = "Αγαπημένα";
+"favorites.empty" = "Χωρίς αγαπημένα";
+"favorites.sheet_title" = "Αγαπημένες στάσεις";
+"favorites.loading" = "Φόρτωση αγαπημένων...";
+"favorites.empty_title" = "Χωρίς αγαπημένες στάσεις";
+"favorites.empty_message" = "Δεν έχετε αποθηκεύσει ακόμα αγαπημένες τοποθεσίες. Ξεκινήστε επιλέγοντας τοποθεσίες στο χάρτη!";
+
+/* Recents */
+"recents.title" = "Πρόσφατα";
+"recents.sheet_title" = "Πρόσφατες τοποθεσίες";
+"recents.loading" = "Φόρτωση πρόσφατων τοποθεσιών...";
+"recents.empty_title" = "Δεν υπάρχουν πρόσφατες τοποθεσίες";
+"recents.empty_message" = "Οι τοποθεσίες που επισκεφτήκατε πρόσφατα θα εμφανίζονται εδώ καθώς χρησιμοποιείτε την εφαρμογή.";
+
+/* Directions */
+"directions.end_trip_confirm_title" = "Τέλος ταξιδιού;";
+"directions.end_trip_confirm_message" = "Θέλετε σίγουρα να τερματίσετε αυτό το δρομολόγιο;";
+"directions.end_trip" = "Τέλος δρομολογίου";
+"directions.end_trip_cancel" = "Οχι";
+"directions.start" = "Αρχή";
+"directions.end" = "Τέλος";
+"directions.start_navigation" = "Έναρξη πλοήγησης";
+
+/* Direction Legs */
+"leg.deboard_at" = "Αποβίβαση στο";
+"leg.stop_id" = "Κωδικός στάσης: %@";
+"leg.scheduled_at" = "Προγραμματισμένο στις %@";
+"leg.arrives_at" = "Άφιξη στις %@";
+"leg.walk_to" = "Περπατήστε στο %@";
+"leg.walk_distance_duration" = "%1$@, περίπου %2$@";
+"leg.step_turn" = "%1$@ στο %2$@, περπατήστε %3$@.";
+"leg.step_continue" = "Περπατήστε κατά μήκος %1$@ για %2$@.";
+"leg.unknown_mode" = "Άγνωστη λειτουργία διέλευσης";
+"leg.mode_duration" = "%1$@: %2$@";
+
+/* Trip Options Summary */
+"trip_options.depart_at_time" = "Αναχώρηση στις %@";
+"trip_options.arrive_by_time" = "Άφιξη έως τις %@";
+"trip_options.tomorrow_time" = "Αύριο %@";
+
+/* Walking Distance */
+"walking_distance.quarter_mile" = "0,25 μίλι";
+"walking_distance.half_mile" = "0,5 μίλι";
+"walking_distance.one_mile" = "1 μίλι";
+"walking_distance.two_miles" = "2 μίλια";
+"walking_distance.accessibility" = "Μέγιστη απόσταση με τα πόδια: %@";
+
+/* Option Row */
+"option_row.accessibility_label" = "%1$@: %2$@";
+
+/* Service Errors */
+"error.invalid_response" = "Ο διακομιστής επέστρεψε μη έγκυρη απάντηση";
+"error.saved_locations_unavailable" = "Αποτυχία ανάκτησης δεδομένων αποθηκευμένων τοποθεσιών";
+
+/* Location */
+"location.no_address" = "Δεν υπάρχει διαθέσιμη διεύθυνση";
+
+
+/* Transport Modes */
+"transport_mode.transit" = "ΜΜΜ";
+"transport_mode.walk" = "Περπάτημα";
+"transport_mode.bike" = "Ποδήλατο";
+"transport_mode.car" = "Αυτοκίνητο";
+"transport_mode.bike_rental" = "Μόνο ποδηλασία";
+"transport_mode.transit_bike_rental" = "ΜΜΜ + Κοινοχρηστία ποδηλάτων";
+
+"rental.vehicle_type.bike" = "ποδήλατο";
+"rental.vehicle_type.ebike" = "ηλεκτρονικό ποδήλατο";
+"rental.vehicle_type.scooter" = "σκούτερ";
+"rental.vehicle_type.car" = "αυτοκίνητο";
+"rental.vehicle_type.moped" = "μοτοποδήλατο";
+"rental.vehicle_type.vehicle" = "όχημα";
+
+/* Walking Directions */
+"direction.depart" = "Ξεκινήστε";
+"direction.hard_left" = "Στρίψτε απότομα αριστερά";
+"direction.left" = "Στρίψτε αριστερά";
+"direction.slightly_left" = "Ελαφρώς αριστερά";
+"direction.continue" = "Συνεχίζω";
+"direction.slightly_right" = "Ελαφρώς δεξιά";
+"direction.right" = "Στρίψτε δεξιά";
+"direction.hard_right" = "Στρίψτε απότομα δεξιά";
+"direction.elevator" = "Πάρτε το ασανσέρ";
+"direction.enter_station" = "Μπείτε στο σταθμό";
+"direction.exit_station" = "Βγείτε από το σταθμό";
+"direction.follow_signs" = "Ακολουθήστε τις πινακίδες";
+
+/* Leg Modes */
+"leg_mode.bus" = "Λεωφορείο";
+"leg_mode.tram" = "Τραμ";
+"leg_mode.subway" = "Μετρό";
+"leg_mode.rail" = "Τρένο";
+"leg_mode.ferry" = "Πορθμείο";
+"leg_mode.cable_car" = "Τελεφερίκ";
+"leg_mode.gondola" = "Γόνδολα";
+"leg_mode.funicular" = "Ινστιβάντο";
+"leg_mode.airplane" = "Αεροπλάνο";
+"leg_mode.trolleybus" = "Τρόλεϊ";
+"leg_mode.monorail" = "Μονόγραμμος";
+
+/* Simplify pass: unified keys */
+"trip_options.walk_distance" = "%@ περπάτημα";
+"leg.board_with_route" = "Επιβίβαση στη γραμμή %1$@, προς %2$@";
+"leg.board_agency_only" = "Επιβίβαση σε %@";
+"location.unknown_place" = "Άγνωστη τοποθεσία";
+
+/* Roundabout and U-turn directions, kept distinct per side */
+"direction.uturn_left" = "Κάντε μια αναστροφή προς τα αριστερά";
+"direction.uturn_right" = "Κάντε μια αναστροφή προς τα δεξιά";
+"direction.circle_clockwise" = "Εισαγάγετε τον κυκλικό κόμβο δεξιόστροφα";
+"direction.circle_counterclockwise" = "Εισαγάγετε τον κυκλικό κόμβο αριστερόστροφα";
+
+/* Real-time status. The four strings are fixed vocabulary per the OBA content guide. */
+"status.on_time" = "Στην ώρα του";
+"status.late_fmt" = "%d λεπτά καθυστέρηση";
+"status.early_fmt" = "%d λεπτά νωρίτερα";
+"status.scheduled" = "Προγραμματισμένο";
+
+/* In-trip progress rail */
+"rail.arrive_at_fmt" = "Άφιξη στις %@";
+"rail.time_left_fmt" = "%@ αριστερά";
+"rail.transfer_one" = "1 μεταφορά";
+"rail.transfers_fmt" = "%d μεταγραφές";
+"rail.leave_in_fmt" = "Αναχώρηση σε %@";
+"rail.start_walking_fmt" = "Ξεκινήστε να περπατάτε στις %1$@ για να πιάσετε το %2$@";
+"rail.leave_at_fmt" = "Αναχώρηση στις %@";
+"rail.start_trip" = "Ξεκινήστε το ταξίδι";
+"rail.hide" = "Κρύβω";
+"rail.walk_fmt" = "Περπατήστε %1$@ έως %2$@";
+"rail.walked_done_fmt" = "Περπάτησε %@ · τελειώσει";
+"rail.about_duration_fmt" = "Περίπου %@";
+"rail.board" = "Επιβίβαση";
+"rail.boarded_done_fmt" = "Επιβιβάστηκε στο %@ · τελειώσει";
+"rail.toward_fmt" = "Προς %@";
+"rail.toward_stops_fmt" = "Προς %1$@ · %2$@";
+"rail.stop_one" = "1 στάση";
+"rail.stops_fmt" = "%d στάσεις";
+"rail.arriving_in_fmt" = "Άφιξη στις %@";
+"rail.departs_at_fmt" = "Αναχωρεί στις %@";
+"rail.at_stop_fmt" = "Στις %@";
+"rail.stop_code_fmt" = "Στάση #%@";
+"rail.ride_stops_duration_fmt" = "βόλτα %1$@, %2$@";
+"rail.stops_to_go_fmt" = "%d στάσεις μπροστά";
+"rail.one_stop_to_go" = "1 στάση για να πάτε";
+"rail.get_off_at_fmt" = "Κατεβείτε στις %@";
+"rail.wait_for_fmt" = "Περιμένετε %1$@ για %2$@";
+"rail.wait_same_stop_fmt" = "Περιμένετε %1$@ · %2$@ φεύγει από την ίδια στάση";
+"rail.same_stop_note" = "Ίδια στάση με την άφιξή σας — μείνετε σε θέση, χωρίς διάβαση δρόμου.";
+"rail.arrive" = "Άφιξη";
+"rail.arrived" = "Φτάσατε";
+"rail.back_to_now" = "Επιστροφή στο τώρα";
+"rail.back_to_now_fmt" = "Επιστροφή στο τώρα · %@";
+"rail.now_walking" = "Περίπατος";
+"rail.now_waiting_fmt" = "Περιμένοντας το %@";
+"rail.now_riding_fmt" = "Ιππασία %@";
+"rail.step_of_previewing_fmt" = "Βήμα %1$d από %2$d · προεπισκόπηση";
+"rail.next_leg_fmt" = "%1$@ · %2$@ στις %3$@";
+"rail.last_step" = "Τελευταίο βήμα";
+"rail.arrive_time_fmt" = "Άφιξη %@";
+"rail.now" = "τώρα";
+
+/* Vehicle rental legs */
+"leg.bike_to" = "Ποδήλατο μέχρι %@";
+"leg.ride_rental_bike_to" = "Κάντε ενοικίαση ποδηλάτου στο %@";
+"place.rental_bike" = "ενοικίαση ποδηλάτου";
+"rail.now_riding_rental" = "Οδηγώντας ένα ενοικιαζόμενο ποδήλατο";
+"rail.pick_up_bike" = "Πάρτε ενοικιαζόμενο ποδήλατο";
+"rail.picked_up_bike" = "Έλαβε ενοικιαζόμενο ποδήλατο";
+"rail.ride_bike_to_fmt" = "Πήγαινε στο %@";
+"rail.drop_off_bike" = "Αφήστε το ποδήλατο";
+"rail.ride_distance_duration_fmt" = "%1$@, περίπου %2$@";
+
+"formatters.caption.departed" = "Αναχώρησε";
+
+"formatters.cardinal_adjective.northeast" = "Βορειοανατολικά";
+
+"formatters.cardinal_adjective.northwest" = "Βορειοδυτικά";
+
+"formatters.cardinal_adjective.southeast" = "Νοτιοανατολικά";
+
+"formatters.cardinal_adjective.southwest" = "Νοτιοδυτικά";
+
+"formatters.cardinal_direction.southeast" = "Νοτιοανατολικά";
+
+"formatters.cardinal_direction_abbrev.east" = "Α";
+
+"formatters.cardinal_direction_abbrev.south" = "Ν";
+
+"formatters.cardinal_direction_abbrev.west" = "Δ";
+
+"formatters.cardinal_direction_abbrev.southeast" = "ΝΑ";
+
+"more_controller.credits_row_title" = "Συντελεστές";
+
+"more_controller.tutorials" = "Οδηγοί χρήσης";
+
+"home_sheet.explore.title" = "Εξερεύνηση";
+
+"map_controller.center_user_location" = "Κεντράρισμα χάρτη στην τρέχουσα τοποθεσία";
+
+"map_status_view.zoom_in_for_stops" = "Κάντε μεγέθυνση για να δείτε στάσεις";
+
+"arrival_departure_filter.real_time_only" = "Μόνο ζωντανά";
+
+"stop_page.service_alert_fallback" = "Ειδοποίηση δικτύου";
+
+"stop_page.status.schedule_data" = "Προγραμματισμένο";
+
+"locationservices_alert_off.message" = "Ενεργοποιήστε την τοποθεσία για να βλέπετε τη θέση σας στον χάρτη και να βρίσκετε κοντινές στάσεις λεωφορείων.";
+
+"onboarding.location.benefit_map_body" = "Ανοίγετε την εφαρμογή με τον χάρτη κεντραρισμένο στη θέση σας — χωρίς αναζήτηση.";
