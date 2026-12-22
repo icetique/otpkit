@@ -75,6 +75,15 @@ public struct Leg: Codable, Hashable {
     /// Optional name of the transportation agency for this leg.
     public let agencyName: String?
 
+    /// OTP agency id from REST `/plan` legs (may be a display token rather than a numeric feed id).
+    public let agencyId: String?
+
+    /// GTFS route short name when supplied separately from `route`.
+    public let routeShortName: String?
+
+    /// GTFS route long name when supplied separately from `route`.
+    public let routeLongName: String?
+
     /// Starting point of the leg.
     public let from: Place
 
@@ -134,6 +143,9 @@ public struct Leg: Codable, Hashable {
         tripId: String? = nil,
         serviceDate: String? = nil,
         agencyName: String?,
+        agencyId: String? = nil,
+        routeShortName: String? = nil,
+        routeLongName: String? = nil,
         from: Place,
         to: Place,
         legGeometry: LegGeometry,
@@ -161,6 +173,9 @@ public struct Leg: Codable, Hashable {
         self.tripId = tripId
         self.serviceDate = serviceDate
         self.agencyName = agencyName
+        self.agencyId = agencyId
+        self.routeShortName = routeShortName
+        self.routeLongName = routeLongName
         self.from = from
         self.to = to
         self.legGeometry = legGeometry
@@ -196,6 +211,9 @@ public struct Leg: Codable, Hashable {
             tripId: leg1.tripId,
             serviceDate: leg1.serviceDate,
             agencyName: leg1.agencyName,
+            agencyId: leg1.agencyId,
+            routeShortName: leg1.routeShortName,
+            routeLongName: leg1.routeLongName,
             from: leg1.from,
             to: leg2.to,
             legGeometry: leg1.legGeometry,
