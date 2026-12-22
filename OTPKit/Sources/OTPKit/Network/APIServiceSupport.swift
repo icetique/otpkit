@@ -47,10 +47,19 @@ extension URLDataLoader {
 
 extension JSONDecoder {
     /// A decoder configured for OTP wire responses, whose dates are epoch milliseconds.
-    static func otpDecoder() -> JSONDecoder {
+    public static func otpDecoder() -> JSONDecoder {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .millisecondsSince1970
         return decoder
+    }
+}
+
+extension JSONEncoder {
+    /// Encodes itineraries for notification payloads using OTP millisecond dates.
+    public static func otpEncoder() -> JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .millisecondsSince1970
+        return encoder
     }
 }
 

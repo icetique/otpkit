@@ -21,6 +21,7 @@ public class MapCoordinator: ObservableObject { // swiftlint:disable:this type_b
     let destinationIdentifier = "destination"
     // MARK: - Properties
     private let mapProvider: OTPMapProvider
+    private let notificationCenter: NotificationCenter
     private let locationManager = LocationManager.shared
     /// Currently displayed itinerary on the map
     @Published public var displayedItinerary: Itinerary?
@@ -42,8 +43,12 @@ public class MapCoordinator: ObservableObject { // swiftlint:disable:this type_b
 
     /// Creates a new map coordinator with the provided map provider
     /// - Parameter mapProvider: The map provider to coordinate
-    public init(mapProvider: OTPMapProvider) {
+    public init(
+        mapProvider: OTPMapProvider,
+        notificationCenter: NotificationCenter = .default
+    ) {
         self.mapProvider = mapProvider
+        self.notificationCenter = notificationCenter
         setupMapInteractions()
     }
 
@@ -104,6 +109,7 @@ public class MapCoordinator: ObservableObject { // swiftlint:disable:this type_b
 
         // Fit all routes in view
         fitRoutesInView(itinerary: itinerary)
+        postDisplayedItineraryChanged(itinerary)
     }
 
     /// Clears the currently displayed route from the map
@@ -112,6 +118,19 @@ public class MapCoordinator: ObservableObject { // swiftlint:disable:this type_b
         mapProvider.clearAllAnnotations()
         displayedItinerary = nil
         isShowingRoute = false
+        postDisplayedItineraryChanged(nil)
+    }
+
+    private func postDisplayedItineraryChanged(_ itinerary: Itinerary?) {
+        var userInfo: [AnyHashable: Any]?
+        if let itinerary, let data = try? JSONEncoder.otpEncoder().encode(itinerary) {
+            userInfo = [Notifications.displayedItineraryKey: data]
+        }
+        notificationCenter.post(
+            name: Notifications.displayedItineraryChanged,
+            object: nil,
+            userInfo: userInfo
+        )
     }
 
     // MARK: - Location Management

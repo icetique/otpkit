@@ -78,14 +78,20 @@ struct GraphQLLeg: Decodable {
     let headsign: String?
     let intermediatePlaces: [GraphQLPlace]?
     let steps: [GraphQLStep]?
+    let trip: GraphQLTrip?
 }
 
 struct GraphQLRoute: Decodable {
+    let gtfsId: String?
     let shortName: String?
     let type: Int?
     let color: String?
     let textColor: String?
     let agency: GraphQLAgency?
+}
+
+struct GraphQLTrip: Decodable {
+    let gtfsId: String?
 }
 
 struct GraphQLAgency: Decodable {
@@ -206,6 +212,8 @@ extension GraphQLLeg {
             routeColor: route?.color,
             routeTextColor: route?.textColor,
             route: route?.shortName,
+            routeId: route?.gtfsId,
+            tripId: trip?.gtfsId,
             agencyName: route?.agency?.name,
             from: from.toPlace(),
             to: to.toPlace(),

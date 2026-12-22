@@ -86,4 +86,18 @@ public extension Leg {
         }
         return legMode.displayName
     }
+
+    /// True when this leg is ridden on a transit vehicle. OTP's `transitLeg` flag covers
+    /// modes this client has no `LegMode` for; the mode covers a leg built without the flag.
+    var isTransitRide: Bool {
+        if transitLeg == true { return true }
+        guard let legMode = LegMode(otpMode: mode) else { return false }
+        switch legMode {
+        case .walk, .bicycle, .car:
+            return false
+        case .bus, .tram, .subway, .rail, .ferry, .cableCar, .gondola, .funicular,
+             .transit, .airplane, .trolleybus, .monorail:
+            return true
+        }
+    }
 }
