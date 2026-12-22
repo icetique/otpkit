@@ -84,6 +84,7 @@ struct GraphQLLeg: Decodable {
 struct GraphQLRoute: Decodable {
     let gtfsId: String?
     let shortName: String?
+    let longName: String?
     let type: Int?
     let color: String?
     let textColor: String?
