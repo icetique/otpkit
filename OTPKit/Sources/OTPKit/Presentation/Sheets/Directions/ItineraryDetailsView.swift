@@ -45,6 +45,10 @@ struct ItineraryDetailsView: View {
                                 description: destination?.title ?? unknownLocation
                             )
                             .padding(.horizontal, 20)
+
+                            OTPItineraryPreviewSupplementSlot(itinerary: itinerary)
+                                .padding(.horizontal, 20)
+                                .padding(.top, 4)
                         }
                         .padding(2)
                     } footer: {
