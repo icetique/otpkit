@@ -202,6 +202,7 @@ struct BoardRowContent: View {
 
             stopReferenceLine
             rideSummaryLine
+            OTPTransitLegSupplementSlot(leg: leg)
         }
     }
 
@@ -217,6 +218,7 @@ struct BoardRowContent: View {
 
             stopReferenceLine
             rideSummaryLine
+            OTPTransitLegSupplementSlot(leg: leg)
 
             if legIndex > 0, progress.isSameStopTransfer(fromLegAt: legIndex - 1) {
                 Label {

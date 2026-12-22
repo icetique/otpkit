@@ -96,6 +96,7 @@ struct GraphQLTrip: Decodable {
 
 struct GraphQLAgency: Decodable {
     let name: String
+    let gtfsId: String?
 }
 
 struct GraphQLPlace: Decodable {
@@ -215,6 +216,9 @@ extension GraphQLLeg {
             routeId: route?.gtfsId,
             tripId: trip?.gtfsId,
             agencyName: route?.agency?.name,
+            agencyId: route?.agency?.gtfsId,
+            routeShortName: route?.shortName,
+            routeLongName: route?.longName,
             from: from.toPlace(),
             to: to.toPlace(),
             legGeometry: LegGeometry(points: legGeometry?.points ?? "", length: legGeometry?.length ?? 0),
