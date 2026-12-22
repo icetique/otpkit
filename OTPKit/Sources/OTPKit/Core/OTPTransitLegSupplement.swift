@@ -10,14 +10,13 @@
 import SwiftUI
 
 /// Host-provided supplementary notice for a transit leg in the directions rail.
-public struct OTPTransitLegSupplementContent: @unchecked Sendable {
-    private let _makeView: @MainActor (Leg) -> AnyView
+public struct OTPTransitLegSupplementContent {
+    private let _makeView: (Leg) -> AnyView
 
-    public init<V: View>(@MainActor @ViewBuilder _ content: @escaping (Leg) -> V) {
-        _makeView = { @MainActor leg in AnyView(content(leg)) }
+    public init<V: View>(_ content: @escaping (Leg) -> V) {
+        _makeView = { leg in AnyView(content(leg)) }
     }
 
-    @MainActor
     func makeView(for leg: Leg) -> AnyView {
         _makeView(leg)
     }
