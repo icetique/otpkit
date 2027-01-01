@@ -298,6 +298,19 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
             headsign
             intermediatePlaces { name lon lat vertexType stop { gtfsId code } }
             steps { distance streetName relativeDirection lon lat }
+            fareProducts {
+              id
+              product {
+                id
+                name
+                ... on DefaultFareProduct {
+                  price {
+                    amount
+                    currency { code digits }
+                  }
+                }
+              }
+            }
           }
         }
       }

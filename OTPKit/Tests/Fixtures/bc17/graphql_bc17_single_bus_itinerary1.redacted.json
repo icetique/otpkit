@@ -1,0 +1,167 @@
+{
+  "data": {
+    "plan": {
+      "date": 1798782300000,
+      "routingErrors": [],
+      "itineraries": [
+        {
+          "duration": 2553,
+          "startTime": 1798783069000,
+          "endTime": 1798785622000,
+          "walkTime": 1773,
+          "waitingTime": 0,
+          "walkDistance": 2256.9,
+          "numberOfTransfers": 0,
+          "legs": [
+            {
+              "startTime": 1798783069000,
+              "endTime": 1798783200000,
+              "mode": "WALK",
+              "distance": 168.77,
+              "transitLeg": false,
+              "rentedBike": false,
+              "duration": 131.0,
+              "realTime": false,
+              "headsign": null,
+              "trip": null,
+              "route": null,
+              "from": {
+                "name": "Origin",
+                "lon": 33.3748,
+                "lat": 35.1266,
+                "vertexType": "NORMAL",
+                "stop": null
+              },
+              "to": {
+                "name": "Nicosia General Hospital",
+                "lon": 33.3748676,
+                "lat": 35.1280431,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:348",
+                  "code": "452"
+                }
+              },
+              "legGeometry": {
+                "points": "gtkuEuoujEY?a@DG?GEAIE?I?G?AFEBMAS?KAMEy@Ai@BQ@?A",
+                "length": 19
+              },
+              "fareProducts": []
+            },
+            {
+              "startTime": 1798783200000,
+              "endTime": 1798783980000,
+              "mode": "BUS",
+              "distance": 9552.49,
+              "transitLeg": true,
+              "rentedBike": null,
+              "duration": 780.0,
+              "realTime": false,
+              "headsign": "Makario Stadium Bus Station",
+              "trip": {
+                "gtfsId": "9:19537380"
+              },
+              "route": {
+                "gtfsId": "9:470012",
+                "shortName": "47",
+                "type": 3,
+                "color": "7030A0",
+                "textColor": "FFFFFF",
+                "agency": {
+                  "name": "NPT"
+                }
+              },
+              "from": {
+                "name": "Nicosia General Hospital",
+                "lon": 33.3748676,
+                "lat": 35.1280431,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:348",
+                  "code": "452"
+                }
+              },
+              "to": {
+                "name": "Ave. Lefkotheou - Ag. Annas",
+                "lon": 33.3232271,
+                "lat": 35.1475968,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:3308",
+                  "code": "882"
+                }
+              },
+              "legGeometry": {
+                "points": "g}kuE{oujEZFdDLbBOd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@??_DtFwBfE_BtCmC~Ek@zA??Ub@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFEC[h@q@lHMrAGtBCdDTnEHv@Br@Lr@TfARd@??Jh@Fj@T|@jAnEb@~AZbAJVFVBP`@fA`@tALT??F`@lAnEBJFRrBhH`DlL`@zAf@hCZrBZ|Bp@tF^|BRbAHB??Bn@fArEr@xBBFlD|N^rA^jA????lApF~AlGL|C?xCOzA????Yn@UhACz@BLLb@UXEFQLS`@W~@uErRYtB??i@jBKj@]bAiAhDaA~BuApCSb@cCvE[fA_@zA????a@nA[`AKn@?v@PZ@l@GPOV_@Pc@XiAtBw@xDgB~E[dB????k@fAiA~BeDrF??YLaAfBc@h@i@lA_AbBcArAc@t@}@zAg@p@M`@??_@ZY\\uChDeBzAuChCaBdAaBrA????{Al@iC`Bc@^_@p@@VK`@MPs@NWCWMIYKW@[DM@WGk@Ia@kCsEQYU]{AuB}DoEsB{A{DsB????k@u@sHeFkHqFwAiBs@{Ai@kBc@yCQuCUwCAYq@}Bw@}BuAgCe@k@??Ue@[_@w@_AOIi@BU@UNOTMlAE|@",
+                "length": 228
+              },
+              "fareProducts": [
+                {
+                  "id": "b599054c-41cc-34f8-ab75-e61c23a6ddb0",
+                  "product": {
+                    "id": "9:111",
+                    "name": "regular",
+                    "price": {
+                      "amount": 2.7,
+                      "currency": {
+                        "code": "EUR",
+                        "digits": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "startTime": 1798783980000,
+              "endTime": 1798785622000,
+              "mode": "WALK",
+              "distance": 2088.13,
+              "transitLeg": false,
+              "rentedBike": false,
+              "duration": 1642.0,
+              "realTime": false,
+              "headsign": null,
+              "trip": null,
+              "route": null,
+              "from": {
+                "name": "Ave. Lefkotheou - Ag. Annas",
+                "lon": 33.3232271,
+                "lat": 35.1475968,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:3308",
+                  "code": "882"
+                }
+              },
+              "to": {
+                "name": "Destination",
+                "lon": 33.3379,
+                "lat": 35.1592,
+                "vertexType": "NORMAL",
+                "stop": null
+              },
+              "legGeometry": {
+                "points": "mwouEcmkjEEA@WDa@?CD[Fc@ZuBKKECKDC?EYEQOYa@i@g@k@aAgAo@u@g@k@YWKKGEGGk@c@c@[c@Mi@W[Wg@SI@G@IESKCCGKe@SkBw@c@Iu@_@[W]WkA{@UOw@m@aAy@OKEK{BoBUWa@e@i@{@]k@IGGAEMEKKSCC?WQc@Sg@AEo@y@BEGKKSISUy@c@{AAIAO?K@GMi@Qe@EGM_@S_@OY]g@Wc@MIMEO?MBKHGHILWl@A?ECCCCAFOCAEACCCAFMTk@DMBSASAQAKBM?QAYISYi@]o@cAiBaAcBy@mA}@}@g@a@AAq@e@s@_@UI",
+                "length": 121
+              },
+              "fareProducts": []
+            }
+          ]
+        }
+      ],
+      "from": {
+        "name": "Test",
+        "lon": 33.37,
+        "lat": 35.12,
+        "vertexType": "NORMAL"
+      },
+      "to": {
+        "name": "Test",
+        "lon": 33.37,
+        "lat": 35.12,
+        "vertexType": "NORMAL"
+      }
+    }
+  }
+}

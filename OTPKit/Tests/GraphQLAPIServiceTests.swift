@@ -62,6 +62,7 @@ class GraphQLAPIServiceTests: OTPTestCase {
         let payload = try XCTUnwrap(try JSONSerialization.jsonObject(with: body) as? [String: Any])
         let query = try XCTUnwrap(payload["query"] as? String)
         XCTAssertTrue(query.contains("plan("))
+        XCTAssertTrue(query.contains("fareProducts"))
 
         let variables = try XCTUnwrap(payload["variables"] as? [String: Any])
         let from = try XCTUnwrap(variables["from"] as? [String: Any])

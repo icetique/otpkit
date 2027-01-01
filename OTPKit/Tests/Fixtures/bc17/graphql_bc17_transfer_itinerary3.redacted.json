@@ -1,0 +1,269 @@
+{
+  "data": {
+    "plan": {
+      "date": 1798868700000,
+      "routingErrors": [],
+      "itineraries": [
+        {
+          "duration": 2600,
+          "startTime": 1798871697000,
+          "endTime": 1798874297000,
+          "walkTime": 568,
+          "waitingTime": 472,
+          "walkDistance": 563.07,
+          "numberOfTransfers": 1,
+          "legs": [
+            {
+              "startTime": 1798871697000,
+              "endTime": 1798871700000,
+              "mode": "WALK",
+              "distance": 2.97,
+              "transitLeg": false,
+              "rentedBike": false,
+              "duration": 3.0,
+              "realTime": false,
+              "headsign": null,
+              "trip": null,
+              "route": null,
+              "from": {
+                "name": "Origin",
+                "lon": 33.3748,
+                "lat": 35.1266,
+                "vertexType": "NORMAL",
+                "stop": null
+              },
+              "to": {
+                "name": "Nicosia General Hospital - Intercity",
+                "lon": 33.3748389,
+                "lat": 35.1265734,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "5:7973",
+                  "code": "3070"
+                }
+              },
+              "legGeometry": {
+                "points": "gtkuEuoujED???",
+                "length": 3
+              },
+              "fareProducts": []
+            },
+            {
+              "startTime": 1798871700000,
+              "endTime": 1798872600000,
+              "mode": "BUS",
+              "distance": 7326.55,
+              "transitLeg": true,
+              "rentedBike": null,
+              "duration": 900.0,
+              "realTime": false,
+              "headsign": "NICOSIA",
+              "trip": {
+                "gtfsId": "5:19345711"
+              },
+              "route": {
+                "gtfsId": "5:50060012",
+                "shortName": "25",
+                "type": 3,
+                "color": "FF0000",
+                "textColor": "FFFFFF",
+                "agency": {
+                  "name": "INTERCITY"
+                }
+              },
+              "from": {
+                "name": "Nicosia General Hospital - Intercity",
+                "lon": 33.3748389,
+                "lat": 35.1265734,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "5:7973",
+                  "code": "3070"
+                }
+              },
+              "to": {
+                "name": "Dionysios Solomos Square",
+                "lon": 33.3589423,
+                "lat": 35.1706704,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "5:1",
+                  "code": "1"
+                }
+              },
+              "legGeometry": {
+                "points": "atkuEuoujEd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@_DtFwBfE_BtCmC~Ek@zAUb@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFECq@MKIS_@Aa@w@kB_AgCg@}@c@s@iA_CgAaCw@{CQ]MQyAoC_BoC}DgEWWoCeCaDqBwAk@mEiBuDq@_C[oFS_D@cCJO?Y?qBXcEp@eBb@????sAL}BZoBP_BBU@a@AI?Y?yCWsBQiAG{AAw@?a@@o@B????gFM{J_@aE]IA{E_A_@A]K[I}AYu@QaBCoAHEBKFaA\\_An@sBlBCF????wCjBcAd@OBi@Pa@L{Af@w@Va@Pg@N{Ab@[JQDQJg@TUJSRGJKLEJKRETGNKh@En@K`AEf@G`BEd@ANGd@[rBq@lCu@rCCDCDc@dAe@jAkAlB}@dB]l@IN????g@n@gAbAkAx@uCxBUP{C~A[TUXu@vA{@fBIR????IJOV[h@_@l@gA`BwCdDCF[VWV{CrCmAxAc@PoCNQBGCASY]UKGCICGGIA",
+                "length": 199
+              },
+              "fareProducts": [
+                {
+                  "id": "b19a6bd8-d6c0-3487-8197-e58be68c1652",
+                  "product": {
+                    "id": "5:741_5007_7973_1",
+                    "name": "regular",
+                    "price": {
+                      "amount": 5.0,
+                      "currency": {
+                        "code": "EUR",
+                        "digits": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "startTime": 1798872600000,
+              "endTime": 1798872728000,
+              "mode": "WALK",
+              "distance": 125.38,
+              "transitLeg": false,
+              "rentedBike": false,
+              "duration": 128.0,
+              "realTime": false,
+              "headsign": null,
+              "trip": null,
+              "route": null,
+              "from": {
+                "name": "Dionysios Solomos Square",
+                "lon": 33.3589423,
+                "lat": 35.1706704,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "5:1",
+                  "code": "1"
+                }
+              },
+              "to": {
+                "name": "Dionysios Solomos Square C",
+                "lon": 33.3583747,
+                "lat": 35.1714385,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:7421",
+                  "code": "992"
+                }
+              },
+              "legGeometry": {
+                "points": "ugtuEklrjE??UKIC?@C@CD?DGBI@EBE@ECILEFQNEDSRKHDZ@BED??A@CG",
+                "length": 25
+              },
+              "fareProducts": []
+            },
+            {
+              "startTime": 1798873200000,
+              "endTime": 1798873860000,
+              "mode": "BUS",
+              "distance": 4057.23,
+              "transitLeg": true,
+              "rentedBike": null,
+              "duration": 660.0,
+              "realTime": false,
+              "headsign": "Makario Stadium Bus Station",
+              "trip": {
+                "gtfsId": "9:19541171"
+              },
+              "route": {
+                "gtfsId": "9:130012",
+                "shortName": "13",
+                "type": 3,
+                "color": "996600",
+                "textColor": "FFFFFF",
+                "agency": {
+                  "name": "NPT"
+                }
+              },
+              "from": {
+                "name": "Dionysios Solomos Square C",
+                "lon": 33.3583747,
+                "lat": 35.1714385,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:7421",
+                  "code": "992"
+                }
+              },
+              "to": {
+                "name": "European University",
+                "lon": 33.3379855,
+                "lat": 35.1590534,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:3670",
+                  "code": "1395"
+                }
+              },
+              "legGeometry": {
+                "points": "mltuEyhrjEZOMWNo@HGxAR`AZ\\NJATEdCUJAREPIjAsA@DJRtAnDRj@DN?JJLLXV|@l@rA??BXNXd@fBl@jBFRHZFPCVGRMHODiABiBGw@E_@H????SIgBGW?u@Cc@EUl@YhBsBg@??]Q]M]KSGM@KJEIW[[MWx@??eCvGAJe@xA_@v@c@l@INKFSNKAc@PUVGRFf@hAbBRGZ?\\Ft@R`@R`AHf@FXBx@ZbAd@^Rb@RjC|@^KFAHZZrARr@JXHT??Rn@fA`DCtHD~E@zA??@R@`KLDtAj@xAn@bBn@xAb@JB??LFxB`AnIjDjBv@p@N??hErBzBxA~Av@b@RRHTNPB~@RbDn@z@J|@Pl@XXD",
+                "length": 132
+              },
+              "fareProducts": [
+                {
+                  "id": "770b7b59-903c-3339-8076-e7aa5b50b8df",
+                  "product": {
+                    "id": "9:111",
+                    "name": "regular",
+                    "price": {
+                      "amount": 2.7,
+                      "currency": {
+                        "code": "EUR",
+                        "digits": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "startTime": 1798873860000,
+              "endTime": 1798874297000,
+              "mode": "WALK",
+              "distance": 434.72,
+              "transitLeg": false,
+              "rentedBike": false,
+              "duration": 437.0,
+              "realTime": false,
+              "headsign": null,
+              "trip": null,
+              "route": null,
+              "from": {
+                "name": "European University",
+                "lon": 33.3379855,
+                "lat": 35.1590534,
+                "vertexType": "TRANSIT",
+                "stop": {
+                  "gtfsId": "9:3670",
+                  "code": "1395"
+                }
+              },
+              "to": {
+                "name": "Destination",
+                "lon": 33.3379,
+                "lat": 35.1592,
+                "vertexType": "NORMAL",
+                "stop": null
+              },
+              "legGeometry": {
+                "points": "a_ruEkinjEADB@h@Xp@d@x@n@z@~@`@P?G[So@q@y@q@BEOMBEFDg@r@OIBIXPFD?CAAq@e@s@_@UI",
+                "length": 26
+              },
+              "fareProducts": []
+            }
+          ]
+        }
+      ],
+      "from": {
+        "name": "Test",
+        "lon": 33.37,
+        "lat": 35.12,
+        "vertexType": "NORMAL"
+      },
+      "to": {
+        "name": "Test",
+        "lon": 33.37,
+        "lat": 35.12,
+        "vertexType": "NORMAL"
+      }
+    }
+  }
+}
