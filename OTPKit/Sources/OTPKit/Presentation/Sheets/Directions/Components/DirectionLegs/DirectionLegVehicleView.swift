@@ -9,6 +9,8 @@ import SwiftUI
 
 struct DirectionLegVehicleView: View {
     let leg: Leg
+    var fareChipText: String?
+    var fareChipAccessibilityLabel: String?
     @State private var showIntermediateStops = false
 
     var body: some View {
@@ -26,8 +28,14 @@ struct DirectionLegVehicleView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 4))
                 } rightContent: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(boardingText)
-                            .font(.headline)
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(boardingText)
+                                .font(.headline)
+                            if let fareChipText {
+                                FareEstimateChipView(text: fareChipText)
+                                    .accessibilityLabel(fareChipAccessibilityLabel ?? fareChipText)
+                            }
+                        }
 
                         Text(leg.headsign ?? "")
                             .font(.subheadline)
