@@ -32,8 +32,8 @@ struct ItineraryDetailsView: View {
 
                             Divider()
 
-                            ForEach(Array(itinerary.legs.enumerated()), id: \.offset) { _, leg in
-                                DirectionLegView(leg: leg).onTapGesture {
+                            ForEach(Array(itinerary.legs.enumerated()), id: \.offset) { index, leg in
+                                DirectionLegView(leg: leg, legIndex: index, itinerary: itinerary).onTapGesture {
                                     print("boop")
                                 }
                                 .padding(.horizontal, 20)

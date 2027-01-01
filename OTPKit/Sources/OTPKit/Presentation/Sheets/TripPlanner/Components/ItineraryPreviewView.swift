@@ -11,6 +11,7 @@ import Flow
 /// Renders an entire Itinerary preview for a trip.
 struct ItineraryPreviewView: View {
     @Environment(\.otpTheme) private var theme
+    @Environment(\.otpItineraryFareEstimate) private var fareEstimate
 
     let itinerary: Itinerary
     let onItinerarySelected: (Itinerary) -> Void
@@ -18,9 +19,15 @@ struct ItineraryPreviewView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 0) {
-                Text(Formatters.formatTimeDuration(itinerary.duration))
-                    .font(.title)
-                    .fontWeight(.semibold)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(Formatters.formatTimeDuration(itinerary.duration))
+                        .font(.title)
+                        .fontWeight(.semibold)
+                    if let total = fareEstimate?.tripTotal(for: itinerary) {
+                        FareEstimateChipView(text: total)
+                            .accessibilityLabel(fareEstimate?.tripTotalAccessibility(for: itinerary) ?? total)
+                    }
+                }
                 HStack(spacing: 4) {
                     Text(OTPLoc("trip_preview.depart_label"))
                         .foregroundStyle(.secondary)
