@@ -1,0 +1,2369 @@
+{
+  "requestParameters": {
+    "date": "01-02-2027",
+    "mode": "TRANSIT,WALK",
+    "arriveBy": "false",
+    "wheelchair": "false",
+    "showIntermediateStops": "true",
+    "fromPlace": "35.1266,33.3748",
+    "toPlace": "35.1592,33.3379",
+    "time": "7:45 AM",
+    "maxWalkDistance": "1000",
+    "numItineraries": "8"
+  },
+  "plan": {
+    "date": 1798868700000,
+    "from": {
+      "name": "Origin",
+      "lon": 33.3748,
+      "lat": 35.1266,
+      "vertexType": "NORMAL"
+    },
+    "to": {
+      "name": "Destination",
+      "lon": 33.3379,
+      "lat": 35.1592,
+      "vertexType": "NORMAL"
+    },
+    "itineraries": [
+      {
+        "duration": 2189,
+        "startTime": 1798869297000,
+        "endTime": 1798871486000,
+        "walkTime": 577,
+        "transitTime": 900,
+        "waitingTime": 712,
+        "walkDistance": 738.33,
+        "walkLimitExceeded": false,
+        "generalizedCost": 4502,
+        "elevationLost": 0.0,
+        "elevationGained": 0.0,
+        "transfers": 1,
+        "fare": {
+          "fare": {},
+          "details": {},
+          "legProducts": [
+            {
+              "legIndices": [
+                1
+              ],
+              "products": [
+                {
+                  "id": "5:741_5007_7973_326",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 500,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "legIndices": [
+                3
+              ],
+              "products": [
+                {
+                  "id": "9:111",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 270,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "legs": [
+          {
+            "startTime": 1798869297000,
+            "endTime": 1798869300000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 2.97,
+            "generalizedCost": 8,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Origin",
+              "lon": 33.3748,
+              "lat": 35.1266,
+              "departure": 1798869297000,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "Nicosia General Hospital - Intercity",
+              "stopId": "5:7973",
+              "stopCode": "3070",
+              "lon": 33.3748389,
+              "lat": 35.1265734,
+              "arrival": 1798869300000,
+              "departure": 1798869300000,
+              "zoneId": "7973",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "gtkuEuoujED???",
+              "length": 3
+            },
+            "steps": [
+              {
+                "distance": 2.97,
+                "relativeDirection": "DEPART",
+                "streetName": "bike path",
+                "absoluteDirection": "SOUTH",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3748336,
+                "lat": 35.1266001,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 3.0
+          },
+          {
+            "startTime": 1798869300000,
+            "endTime": 1798869840000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 6191.22,
+            "generalizedCost": 1140,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Paralimni - Agia Napa - Alampra - Nicosia",
+            "agencyName": "INTERCITY",
+            "agencyUrl": "http://www.intercity-buses.com/",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "008000",
+            "routeType": 3,
+            "routeId": "5:50010042",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "NICOSIA",
+            "agencyId": "5:5",
+            "tripId": "5:19345696",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Nicosia General Hospital - Intercity",
+              "stopId": "5:7973",
+              "stopCode": "3070",
+              "lon": 33.3748389,
+              "lat": 35.1265734,
+              "arrival": 1798869300000,
+              "departure": 1798869300000,
+              "zoneId": "7973",
+              "stopIndex": 9,
+              "stopSequence": 9,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Archiep. Makariou III Ave. - Dimofontos",
+              "stopId": "5:326",
+              "stopCode": "425",
+              "lon": 33.3654739,
+              "lat": 35.1627608,
+              "arrival": 1798869840000,
+              "departure": 1798869840000,
+              "zoneId": "326",
+              "stopIndex": 13,
+              "stopSequence": 13,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Lemesou Ave. - Ellispontou",
+                "stopId": "5:339",
+                "stopCode": "441",
+                "lon": 33.3741868,
+                "lat": 35.1423645,
+                "arrival": 1798869480000,
+                "departure": 1798869480000,
+                "zoneId": "339",
+                "stopIndex": 10,
+                "stopSequence": 10,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Police Headquarters",
+                "stopId": "5:337",
+                "stopCode": "437",
+                "lon": 33.3740908,
+                "lat": 35.1477841,
+                "arrival": 1798869600000,
+                "departure": 1798869600000,
+                "zoneId": "337",
+                "stopIndex": 11,
+                "stopSequence": 11,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archiep. Makariou III Ave. - Ethnikis Frouras",
+                "stopId": "5:333",
+                "stopCode": "433",
+                "lon": 33.3740753,
+                "lat": 35.1563865,
+                "arrival": 1798869720000,
+                "departure": 1798869720000,
+                "zoneId": "333",
+                "stopIndex": 12,
+                "stopSequence": 12,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "atkuEuoujEd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@_DtFwBfE_BtCmC~Ek@zAUb@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFECq@MKIS_@Aa@w@kB_AgCg@}@c@s@iA_CgAaCw@{CQ]MQyAoC_BoC}DgEWWoCeCaDqBwAk@mEiBuDq@_C[oFS_D@cCJO?Y?qBXcEp@eBb@????sAL}BZoBP_BBU@a@AI?Y?yCWsBQiAG{AAw@?a@@o@B????gFM{J_@aE]IA{E_A_@A]K[I}AYu@QaBCoAHEBKFaA\\_An@sBlBCF????wCjBcAd@OBi@Pa@L{Af@w@Va@Pg@N{Ab@[JQDQJg@TUJSRGJKLEJKRETGNKh@En@K`AEf@G`BEd@ANGd@[rBq@lCu@rCCDCDc@dAe@jAkAlB}@dB]l@IN",
+              "length": 162
+            },
+            "steps": [],
+            "routeShortName": "23",
+            "routeLongName": "Paralimni - Agia Napa - Alampra - Nicosia",
+            "duration": 540.0
+          },
+          {
+            "startTime": 1798869840000,
+            "endTime": 1798870148000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 390.88,
+            "generalizedCost": 896,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Archiep. Makariou III Ave. - Dimofontos",
+              "stopId": "5:326",
+              "stopCode": "425",
+              "lon": 33.3654739,
+              "lat": 35.1627608,
+              "arrival": 1798869840000,
+              "departure": 1798869840000,
+              "zoneId": "326",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Ave. Spyrou Kyprianou - E.A.C.",
+              "stopId": "9:3205",
+              "stopCode": "749",
+              "lon": 33.3624496,
+              "lat": 35.1641946,
+              "arrival": 1798870148000,
+              "departure": 1798870860000,
+              "zoneId": "3205",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "gvruEeusjE??MR@LCFEFKAMLk@p@?HEBGDKCg@`@_@XWR_@Ze@^i@^CFAB?H@H@NT|CDb@BFD@DHOHDXBHBA",
+              "length": 33
+            },
+            "steps": [
+              {
+                "distance": 23.05,
+                "relativeDirection": "DEPART",
+                "streetName": "sidewalk",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3654786,
+                "lat": 35.1627654,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 63.55,
+                "relativeDirection": "RIGHT",
+                "streetName": "sidewalk",
+                "absoluteDirection": "NORTH",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3652663,
+                "lat": 35.1628471,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 151.9,
+                "relativeDirection": "RIGHT",
+                "streetName": "sidewalk",
+                "absoluteDirection": "NORTH",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3648407,
+                "lat": 35.1632537,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 125.54,
+                "relativeDirection": "LEFT",
+                "streetName": "sidewalk",
+                "absoluteDirection": "WEST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3639722,
+                "lat": 35.1643948,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 10.11,
+                "relativeDirection": "RIGHT",
+                "streetName": "Avlonos",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3626659,
+                "lat": 35.1641891,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 16.73,
+                "relativeDirection": "LEFT",
+                "streetName": "Spyrou Kyprianou Avenue",
+                "absoluteDirection": "WEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3626102,
+                "lat": 35.1642678,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 308.0
+          },
+          {
+            "startTime": 1798870860000,
+            "endTime": 1798871220000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 2482.13,
+            "generalizedCost": 1672,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "University Of Cyprus - SOPAZ - Makario Stadium",
+            "agencyName": "NPT",
+            "agencyUrl": "https://publictransport.com.cy",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "CC6600",
+            "routeType": 3,
+            "routeId": "9:420022",
+            "routeTextColor": "000000",
+            "interlineWithPreviousLeg": false,
+            "headsign": "Makario Stadium Bus Station",
+            "agencyId": "9:9",
+            "tripId": "9:19541041",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Ave. Spyrou Kyprianou - E.A.C.",
+              "stopId": "9:3205",
+              "stopCode": "749",
+              "lon": 33.3624496,
+              "lat": 35.1641946,
+              "arrival": 1798870148000,
+              "departure": 1798870860000,
+              "zoneId": "3205",
+              "stopIndex": 29,
+              "stopSequence": 29,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Ave. Georgiou Griva Digeni - Archangelou Michail",
+              "stopId": "9:3212",
+              "stopCode": "756",
+              "lon": 33.337426,
+              "lat": 35.1618233,
+              "arrival": 1798871220000,
+              "departure": 1798871220000,
+              "zoneId": "3212",
+              "stopIndex": 37,
+              "stopSequence": 37,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Ave. Spyrou Kyprianou - Skopa",
+                "stopId": "9:3206",
+                "stopCode": "750",
+                "lon": 33.3604796,
+                "lat": 35.1631726,
+                "arrival": 1798870860000,
+                "departure": 1798870860000,
+                "zoneId": "3206",
+                "stopIndex": 30,
+                "stopSequence": 30,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Iasonos",
+                "stopId": "9:2946",
+                "stopCode": "331",
+                "lon": 33.3568444,
+                "lat": 35.163012,
+                "arrival": 1798870920000,
+                "departure": 1798870920000,
+                "zoneId": "2946",
+                "stopIndex": 31,
+                "stopSequence": 31,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Simou Menardou",
+                "stopId": "9:3207",
+                "stopCode": "751",
+                "lon": 33.352532,
+                "lat": 35.1637009,
+                "arrival": 1798870980000,
+                "departure": 1798870980000,
+                "zoneId": "3207",
+                "stopIndex": 32,
+                "stopSequence": 32,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Prodromou",
+                "stopId": "9:3208",
+                "stopCode": "752",
+                "lon": 33.3498986,
+                "lat": 35.1641594,
+                "arrival": 1798871040000,
+                "departure": 1798871040000,
+                "zoneId": "3208",
+                "stopIndex": 33,
+                "stopSequence": 33,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Europa Hotel",
+                "stopId": "9:3209",
+                "stopCode": "753",
+                "lon": 33.3461383,
+                "lat": 35.1629889,
+                "arrival": 1798871100000,
+                "departure": 1798871100000,
+                "zoneId": "3209",
+                "stopIndex": 34,
+                "stopSequence": 34,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Engomi High School",
+                "stopId": "9:3210",
+                "stopCode": "754",
+                "lon": 33.3436496,
+                "lat": 35.1613008,
+                "arrival": 1798871160000,
+                "departure": 1798871160000,
+                "zoneId": "3210",
+                "stopIndex": 35,
+                "stopSequence": 35,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Georgiou Griva Digeni - Metochi Kikkou",
+                "stopId": "9:3211",
+                "stopCode": "755",
+                "lon": 33.3396289,
+                "lat": 35.1608342,
+                "arrival": 1798871220000,
+                "departure": 1798871220000,
+                "zoneId": "3211",
+                "stopIndex": 36,
+                "stopSequence": 36,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "e_suEibsjEJ`@\\x@tBlE`@nAHN????Pt@Jf@Pn@LfA?Z@ZAL@TCn@YhIAj@????CN{@jFOpAOpDAVIzCMlAOzA??UfAY|BQdCM|AItA?N??Ej@?zBV~Df@zBbAvBxAxBPX??h@t@zE|HX^^|@N^??Vl@Vv@X|AF^Fh@LjANxBFbA?~@GfAYbC??CDOj@Mh@Ob@]n@CPGPKN]z@_AvC",
+              "length": 73
+            },
+            "steps": [],
+            "routeShortName": "42",
+            "routeLongName": "University Of Cyprus - SOPAZ - Makario Stadium",
+            "duration": 360.0
+          },
+          {
+            "startTime": 1798871220000,
+            "endTime": 1798871486000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 344.48,
+            "generalizedCost": 785,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Ave. Georgiou Griva Digeni - Archangelou Michail",
+              "stopId": "9:3212",
+              "stopCode": "756",
+              "lon": 33.337426,
+              "lat": 35.1618233,
+              "arrival": 1798871220000,
+              "departure": 1798871220000,
+              "zoneId": "3212",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Destination",
+              "lon": 33.3379,
+              "lat": 35.1592,
+              "arrival": 1798871486000,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "kpruE{enjE@?|@{BRe@NONI?CDCNCTATDdATrAT`@LTD@?b@JN@FALFt@V",
+              "length": 21
+            },
+            "steps": [
+              {
+                "distance": 110.68,
+                "relativeDirection": "DEPART",
+                "streetName": "path",
+                "absoluteDirection": "SOUTHEAST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3374216,
+                "lat": 35.1618174,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 233.81,
+                "relativeDirection": "RIGHT",
+                "streetName": "bike path",
+                "absoluteDirection": "SOUTH",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3383867,
+                "lat": 35.1612433,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 266.0
+          }
+        ],
+        "tooSloped": false,
+        "arrivedAtDestinationWithRentedBicycle": false
+      },
+      {
+        "duration": 2348,
+        "startTime": 1798869469000,
+        "endTime": 1798871817000,
+        "walkTime": 188,
+        "transitTime": 1440,
+        "waitingTime": 720,
+        "walkDistance": 243.39,
+        "walkLimitExceeded": false,
+        "generalizedCost": 3917,
+        "elevationLost": 0.0,
+        "elevationGained": 0.0,
+        "transfers": 1,
+        "fare": {
+          "fare": {},
+          "details": {},
+          "legProducts": [
+            {
+              "legIndices": [
+                1
+              ],
+              "products": [
+                {
+                  "id": "9:111",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 270,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "legIndices": [
+                2
+              ],
+              "products": [
+                {
+                  "id": "9:111",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 270,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "legs": [
+          {
+            "startTime": 1798869469000,
+            "endTime": 1798869600000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 168.77,
+            "generalizedCost": 386,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Origin",
+              "lon": 33.3748,
+              "lat": 35.1266,
+              "departure": 1798869469000,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "Nicosia General Hospital",
+              "stopId": "9:348",
+              "stopCode": "452",
+              "lon": 33.3748676,
+              "lat": 35.1280431,
+              "arrival": 1798869600000,
+              "departure": 1798869600000,
+              "zoneId": "348",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "gtkuEuoujEY?a@DG?GEAIE?I?G?AFEBMAS?KAMEy@Ai@BQ@?A",
+              "length": 19
+            },
+            "steps": [
+              {
+                "distance": 168.78,
+                "relativeDirection": "DEPART",
+                "streetName": "bike path",
+                "absoluteDirection": "NORTH",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3748336,
+                "lat": 35.1266001,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 131.0
+          },
+          {
+            "startTime": 1798869600000,
+            "endTime": 1798870680000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 10596.02,
+            "generalizedCost": 1680,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Nicosia General Hospital - Makario Stadium Bus Station",
+            "agencyName": "NPT",
+            "agencyUrl": "https://publictransport.com.cy",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "7030A0",
+            "routeType": 3,
+            "routeId": "9:470012",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "Makario Stadium Bus Station",
+            "agencyId": "9:9",
+            "tripId": "9:19541101",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Nicosia General Hospital",
+              "stopId": "9:348",
+              "stopCode": "452",
+              "lon": 33.3748676,
+              "lat": 35.1280431,
+              "arrival": 1798869600000,
+              "departure": 1798869600000,
+              "zoneId": "348",
+              "stopIndex": 0,
+              "stopSequence": 0,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Makario Stadium Bus Station",
+              "stopId": "9:82",
+              "stopCode": "104",
+              "lon": 33.3141074,
+              "lat": 35.1484684,
+              "arrival": 1798870680000,
+              "departure": 1798871400000,
+              "zoneId": "82",
+              "stopIndex": 18,
+              "stopSequence": 18,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Kalamon - Strovolos Industrial Zone",
+                "stopId": "9:344",
+                "stopCode": "448",
+                "lon": 33.3729068,
+                "lat": 35.1240816,
+                "arrival": 1798869660000,
+                "departure": 1798869660000,
+                "zoneId": "344",
+                "stopIndex": 1,
+                "stopSequence": 1,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Kalamon - Meteoron",
+                "stopId": "9:342",
+                "stopCode": "446",
+                "lon": 33.3683428,
+                "lat": 35.1268909,
+                "arrival": 1798869720000,
+                "departure": 1798869720000,
+                "zoneId": "342",
+                "stopIndex": 2,
+                "stopSequence": 2,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Vikela",
+                "stopId": "9:429",
+                "stopCode": "562",
+                "lon": 33.3592725,
+                "lat": 35.1283789,
+                "arrival": 1798869780000,
+                "departure": 1798869780000,
+                "zoneId": "429",
+                "stopIndex": 3,
+                "stopSequence": 3,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Public Market Strovolou",
+                "stopId": "9:430",
+                "stopCode": "563",
+                "lon": 33.3554467,
+                "lat": 35.1269384,
+                "arrival": 1798869840000,
+                "departure": 1798869840000,
+                "zoneId": "430",
+                "stopIndex": 4,
+                "stopSequence": 4,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Water Dev Department Tower",
+                "stopId": "9:431",
+                "stopCode": "564",
+                "lon": 33.3458519,
+                "lat": 35.1238462,
+                "arrival": 1798869960000,
+                "departure": 1798869960000,
+                "zoneId": "431",
+                "stopIndex": 5,
+                "stopSequence": 5,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave.  - Hospital American Heart",
+                "stopId": "9:432",
+                "stopCode": "565",
+                "lon": 33.3405542,
+                "lat": 35.1219947,
+                "arrival": 1798869960000,
+                "departure": 1798869960000,
+                "zoneId": "432",
+                "stopIndex": 6,
+                "stopSequence": 6,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Theoktisto - Roundabout Tseriou",
+                "stopId": "9:433",
+                "stopCode": "566",
+                "lon": 33.3359741,
+                "lat": 35.1211328,
+                "arrival": 1798870020000,
+                "departure": 1798870020000,
+                "zoneId": "433",
+                "stopIndex": 7,
+                "stopSequence": 7,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Kythnou",
+                "stopId": "9:434",
+                "stopCode": "567",
+                "lon": 33.3303513,
+                "lat": 35.1229517,
+                "arrival": 1798870080000,
+                "departure": 1798870080000,
+                "zoneId": "434",
+                "stopIndex": 8,
+                "stopSequence": 8,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave - Lakatameia Roundabout Metro",
+                "stopId": "9:435",
+                "stopCode": "568",
+                "lon": 33.324951,
+                "lat": 35.1255632,
+                "arrival": 1798870140000,
+                "departure": 1798870140000,
+                "zoneId": "435",
+                "stopIndex": 9,
+                "stopSequence": 9,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Ag. Mamas",
+                "stopId": "9:1031",
+                "stopCode": "1359",
+                "lon": 33.3197566,
+                "lat": 35.1276059,
+                "arrival": 1798870200000,
+                "departure": 1798870200000,
+                "zoneId": "1031",
+                "stopIndex": 10,
+                "stopSequence": 10,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Pediaiou",
+                "stopId": "9:436",
+                "stopCode": "569",
+                "lon": 33.317534,
+                "lat": 35.1290275,
+                "arrival": 1798870200000,
+                "departure": 1798870200000,
+                "zoneId": "436",
+                "stopIndex": 11,
+                "stopSequence": 11,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Dimokratias",
+                "stopId": "9:437",
+                "stopCode": "570",
+                "lon": 33.3142719,
+                "lat": 35.1312903,
+                "arrival": 1798870260000,
+                "departure": 1798870260000,
+                "zoneId": "437",
+                "stopIndex": 12,
+                "stopSequence": 12,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - APOEL",
+                "stopId": "9:438",
+                "stopCode": "571",
+                "lon": 33.3112111,
+                "lat": 35.1345714,
+                "arrival": 1798870320000,
+                "departure": 1798870320000,
+                "zoneId": "438",
+                "stopIndex": 13,
+                "stopSequence": 13,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archagelou Michail - Prevezis",
+                "stopId": "9:2836",
+                "stopCode": "190",
+                "lon": 33.3146922,
+                "lat": 35.140667,
+                "arrival": 1798870440000,
+                "departure": 1798870440000,
+                "zoneId": "2836",
+                "stopIndex": 14,
+                "stopSequence": 14,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archan. Michail - Lefkotheou Makariou Stadiou Ave.",
+                "stopId": "9:2837",
+                "stopCode": "191",
+                "lon": 33.3234199,
+                "lat": 35.146379,
+                "arrival": 1798870500000,
+                "departure": 1798870500000,
+                "zoneId": "2837",
+                "stopIndex": 15,
+                "stopSequence": 15,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Lefkotheou - Ag. Annas",
+                "stopId": "9:3308",
+                "stopCode": "882",
+                "lon": 33.3232271,
+                "lat": 35.1475968,
+                "arrival": 1798870560000,
+                "departure": 1798870560000,
+                "zoneId": "3308",
+                "stopIndex": 16,
+                "stopSequence": 16,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Apolloneio Hospital",
+                "stopId": "9:3307",
+                "stopCode": "880",
+                "lon": 33.3198025,
+                "lat": 35.1477592,
+                "arrival": 1798870560000,
+                "departure": 1798870560000,
+                "zoneId": "3307",
+                "stopIndex": 17,
+                "stopSequence": 17,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "g}kuE{oujEZFdDLbBOd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@??_DtFwBfE_BtCmC~Ek@zA??Ub@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFEC[h@q@lHMrAGtBCdDTnEHv@Br@Lr@TfARd@??Jh@Fj@T|@jAnEb@~AZbAJVFVBP`@fA`@tALT??F`@lAnEBJFRrBhH`DlL`@zAf@hCZrBZ|Bp@tF^|BRbAHB??Bn@fArEr@xBBFlD|N^rA^jA????lApF~AlGL|C?xCOzA????Yn@UhACz@BLLb@UXEFQLS`@W~@uErRYtB??i@jBKj@]bAiAhDaA~BuApCSb@cCvE[fA_@zA????a@nA[`AKn@?v@PZ@l@GPOV_@Pc@XiAtBw@xDgB~E[dB????k@fAiA~BeDrF??YLaAfBc@h@i@lA_AbBcArAc@t@}@zAg@p@M`@??_@ZY\\uChDeBzAuChCaBdAaBrA????{Al@iC`Bc@^_@p@@VK`@MPs@NWCWMIYKW@[DM@WGk@Ia@kCsEQYU]{AuB}DoEsB{A{DsB????k@u@sHeFkHqFwAiBs@{Ai@kBc@yCQuCUwCAYq@}Bw@}BuAgCe@k@??Ue@[_@w@_AOIi@BU@UNOTMlAE|@????GfAFxCGvC?p@En@Cn@KxAAdA????GPKdAAJ?J?HGb@OfCGhBMhBAJAnA_@`JAXAn@Ev@EfBE`AG~AANKUEKBW@m@DqA?e@",
+              "length": 265
+            },
+            "steps": [],
+            "routeShortName": "47",
+            "routeLongName": "Nicosia General Hospital - Makario Stadium Bus Station",
+            "duration": 1080.0
+          },
+          {
+            "startTime": 1798871400000,
+            "endTime": 1798871760000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 2940.63,
+            "generalizedCost": 1680,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Makario Stadium - Solomou Sq.",
+            "agencyName": "NPT",
+            "agencyUrl": "https://publictransport.com.cy",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "996600",
+            "routeType": 3,
+            "routeId": "9:130011",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "Solomos Square Alighting",
+            "agencyId": "9:9",
+            "tripId": "9:19541143",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Makario Stadium Bus Station",
+              "stopId": "9:82",
+              "stopCode": "104",
+              "lon": 33.3141074,
+              "lat": 35.1484684,
+              "arrival": 1798870680000,
+              "departure": 1798871400000,
+              "zoneId": "82",
+              "stopIndex": 0,
+              "stopSequence": 0,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "European University",
+              "stopId": "9:3669",
+              "stopCode": "1394",
+              "lon": 33.3381096,
+              "lat": 35.1598466,
+              "arrival": 1798871760000,
+              "departure": 1798871760000,
+              "zoneId": "3669",
+              "stopIndex": 6,
+              "stopSequence": 6,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Apolloneio Hospital",
+                "stopId": "9:687",
+                "stopCode": "879",
+                "lon": 33.3198797,
+                "lat": 35.1478492,
+                "arrival": 1798871460000,
+                "departure": 1798871460000,
+                "zoneId": "687",
+                "stopIndex": 1,
+                "stopSequence": 1,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ave. Lefkotheou - Archangelou Michail",
+                "stopId": "9:689",
+                "stopCode": "881",
+                "lon": 33.3230192,
+                "lat": 35.1477777,
+                "arrival": 1798871460000,
+                "departure": 1798871460000,
+                "zoneId": "689",
+                "stopIndex": 2,
+                "stopSequence": 2,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archagelou Michail - Nikola Vasili Chatzigianni",
+                "stopId": "9:2805",
+                "stopCode": "153",
+                "lon": 33.3263839,
+                "lat": 35.1490942,
+                "arrival": 1798871520000,
+                "departure": 1798871520000,
+                "zoneId": "2805",
+                "stopIndex": 3,
+                "stopSequence": 3,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Engomi Elem. School B",
+                "stopId": "9:2803",
+                "stopCode": "151",
+                "lon": 33.3278429,
+                "lat": 35.151552,
+                "arrival": 1798871580000,
+                "departure": 1798871580000,
+                "zoneId": "2803",
+                "stopIndex": 4,
+                "stopSequence": 4,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archagelou Michail - Makedonias Avenue",
+                "stopId": "9:3252",
+                "stopCode": "806",
+                "lon": 33.3323816,
+                "lat": 35.1553268,
+                "arrival": 1798871700000,
+                "departure": 1798871700000,
+                "zoneId": "3252",
+                "stopIndex": 5,
+                "stopSequence": 5,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "{|ouEctijEBMDiABu@Li@LmCJyDDgA@e@?KB]JmB\\mF@SJuA@e@??JcAJkCByBIqDCuB????HoAb@iCFYLq@B_@DYJLFDA?GVOQe@i@sA}AeCsCs@m@QMIC????s@q@cAm@eAi@}@[uAq@yCkA??SIcBgAaA}@IGq@k@wBgB}@u@uAeBaA}Aw@eBSg@MY]aAUo@Su@KU??GSEYWeAe@iAi@sAu@wAIIKCSGI@UCSKIQGc@?]@e@Yg@[s@}@{A}@}Ak@iA}@eA_ByAmB_AaAa@i@GWG",
+              "length": 94
+            },
+            "steps": [],
+            "routeShortName": "13",
+            "routeLongName": "Makario Stadium - Solomou Sq.",
+            "duration": 360.0
+          },
+          {
+            "startTime": 1798871760000,
+            "endTime": 1798871817000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 74.62,
+            "generalizedCost": 170,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "European University",
+              "stopId": "9:3669",
+              "stopCode": "1394",
+              "lon": 33.3381096,
+              "lat": 35.1598466,
+              "arrival": 1798871760000,
+              "departure": 1798871760000,
+              "zoneId": "3669",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Destination",
+              "lon": 33.3379,
+              "lat": 35.1592,
+              "arrival": 1798871817000,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "_druEcjnjEABb@JN@FALFt@V",
+              "length": 7
+            },
+            "steps": [
+              {
+                "distance": 74.62,
+                "relativeDirection": "DEPART",
+                "streetName": "bike path",
+                "absoluteDirection": "SOUTH",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3380853,
+                "lat": 35.1598522,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 57.0
+          }
+        ],
+        "tooSloped": false,
+        "arrivedAtDestinationWithRentedBicycle": false
+      },
+      {
+        "duration": 2713,
+        "startTime": 1798869469000,
+        "endTime": 1798872182000,
+        "walkTime": 1813,
+        "transitTime": 900,
+        "waitingTime": 0,
+        "walkDistance": 2266.07,
+        "walkLimitExceeded": false,
+        "generalizedCost": 6724,
+        "elevationLost": 0.0,
+        "elevationGained": 0.0,
+        "transfers": 0,
+        "fare": {
+          "fare": {},
+          "details": {},
+          "legProducts": [
+            {
+              "legIndices": [
+                1
+              ],
+              "products": [
+                {
+                  "id": "9:111",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 270,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "legs": [
+          {
+            "startTime": 1798869469000,
+            "endTime": 1798869600000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 168.77,
+            "generalizedCost": 386,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Origin",
+              "lon": 33.3748,
+              "lat": 35.1266,
+              "departure": 1798869469000,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "Nicosia General Hospital",
+              "stopId": "9:348",
+              "stopCode": "452",
+              "lon": 33.3748676,
+              "lat": 35.1280431,
+              "arrival": 1798869600000,
+              "departure": 1798869600000,
+              "zoneId": "348",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "gtkuEuoujEY?a@DG?GEAIE?I?G?AFEBMAS?KAMEy@Ai@BQ@?A",
+              "length": 19
+            },
+            "steps": [
+              {
+                "distance": 168.78,
+                "relativeDirection": "DEPART",
+                "streetName": "bike path",
+                "absoluteDirection": "NORTH",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3748336,
+                "lat": 35.1266001,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 131.0
+          },
+          {
+            "startTime": 1798869600000,
+            "endTime": 1798870500000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 9329.23,
+            "generalizedCost": 1500,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Nicosia General Hospital - Makario Stadium Bus Station",
+            "agencyName": "NPT",
+            "agencyUrl": "https://publictransport.com.cy",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "7030A0",
+            "routeType": 3,
+            "routeId": "9:470012",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "Makario Stadium Bus Station",
+            "agencyId": "9:9",
+            "tripId": "9:19541101",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Nicosia General Hospital",
+              "stopId": "9:348",
+              "stopCode": "452",
+              "lon": 33.3748676,
+              "lat": 35.1280431,
+              "arrival": 1798869600000,
+              "departure": 1798869600000,
+              "zoneId": "348",
+              "stopIndex": 0,
+              "stopSequence": 0,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Archan. Michail - Lefkotheou Makariou Stadiou Ave.",
+              "stopId": "9:2837",
+              "stopCode": "191",
+              "lon": 33.3234199,
+              "lat": 35.146379,
+              "arrival": 1798870500000,
+              "departure": 1798870500000,
+              "zoneId": "2837",
+              "stopIndex": 15,
+              "stopSequence": 15,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Kalamon - Strovolos Industrial Zone",
+                "stopId": "9:344",
+                "stopCode": "448",
+                "lon": 33.3729068,
+                "lat": 35.1240816,
+                "arrival": 1798869660000,
+                "departure": 1798869660000,
+                "zoneId": "344",
+                "stopIndex": 1,
+                "stopSequence": 1,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Kalamon - Meteoron",
+                "stopId": "9:342",
+                "stopCode": "446",
+                "lon": 33.3683428,
+                "lat": 35.1268909,
+                "arrival": 1798869720000,
+                "departure": 1798869720000,
+                "zoneId": "342",
+                "stopIndex": 2,
+                "stopSequence": 2,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Vikela",
+                "stopId": "9:429",
+                "stopCode": "562",
+                "lon": 33.3592725,
+                "lat": 35.1283789,
+                "arrival": 1798869780000,
+                "departure": 1798869780000,
+                "zoneId": "429",
+                "stopIndex": 3,
+                "stopSequence": 3,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Public Market Strovolou",
+                "stopId": "9:430",
+                "stopCode": "563",
+                "lon": 33.3554467,
+                "lat": 35.1269384,
+                "arrival": 1798869840000,
+                "departure": 1798869840000,
+                "zoneId": "430",
+                "stopIndex": 4,
+                "stopSequence": 4,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Water Dev Department Tower",
+                "stopId": "9:431",
+                "stopCode": "564",
+                "lon": 33.3458519,
+                "lat": 35.1238462,
+                "arrival": 1798869960000,
+                "departure": 1798869960000,
+                "zoneId": "431",
+                "stopIndex": 5,
+                "stopSequence": 5,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave.  - Hospital American Heart",
+                "stopId": "9:432",
+                "stopCode": "565",
+                "lon": 33.3405542,
+                "lat": 35.1219947,
+                "arrival": 1798869960000,
+                "departure": 1798869960000,
+                "zoneId": "432",
+                "stopIndex": 6,
+                "stopSequence": 6,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Theoktisto - Roundabout Tseriou",
+                "stopId": "9:433",
+                "stopCode": "566",
+                "lon": 33.3359741,
+                "lat": 35.1211328,
+                "arrival": 1798870020000,
+                "departure": 1798870020000,
+                "zoneId": "433",
+                "stopIndex": 7,
+                "stopSequence": 7,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Kythnou",
+                "stopId": "9:434",
+                "stopCode": "567",
+                "lon": 33.3303513,
+                "lat": 35.1229517,
+                "arrival": 1798870080000,
+                "departure": 1798870080000,
+                "zoneId": "434",
+                "stopIndex": 8,
+                "stopSequence": 8,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave - Lakatameia Roundabout Metro",
+                "stopId": "9:435",
+                "stopCode": "568",
+                "lon": 33.324951,
+                "lat": 35.1255632,
+                "arrival": 1798870140000,
+                "departure": 1798870140000,
+                "zoneId": "435",
+                "stopIndex": 9,
+                "stopSequence": 9,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Ag. Mamas",
+                "stopId": "9:1031",
+                "stopCode": "1359",
+                "lon": 33.3197566,
+                "lat": 35.1276059,
+                "arrival": 1798870200000,
+                "departure": 1798870200000,
+                "zoneId": "1031",
+                "stopIndex": 10,
+                "stopSequence": 10,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Pediaiou",
+                "stopId": "9:436",
+                "stopCode": "569",
+                "lon": 33.317534,
+                "lat": 35.1290275,
+                "arrival": 1798870200000,
+                "departure": 1798870200000,
+                "zoneId": "436",
+                "stopIndex": 11,
+                "stopSequence": 11,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - Dimokratias",
+                "stopId": "9:437",
+                "stopCode": "570",
+                "lon": 33.3142719,
+                "lat": 35.1312903,
+                "arrival": 1798870260000,
+                "departure": 1798870260000,
+                "zoneId": "437",
+                "stopIndex": 12,
+                "stopSequence": 12,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Spyrou Kyprianou Ave. - APOEL",
+                "stopId": "9:438",
+                "stopCode": "571",
+                "lon": 33.3112111,
+                "lat": 35.1345714,
+                "arrival": 1798870320000,
+                "departure": 1798870320000,
+                "zoneId": "438",
+                "stopIndex": 13,
+                "stopSequence": 13,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archagelou Michail - Prevezis",
+                "stopId": "9:2836",
+                "stopCode": "190",
+                "lon": 33.3146922,
+                "lat": 35.140667,
+                "arrival": 1798870440000,
+                "departure": 1798870440000,
+                "zoneId": "2836",
+                "stopIndex": 14,
+                "stopSequence": 14,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "g}kuE{oujEZFdDLbBOd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@??_DtFwBfE_BtCmC~Ek@zA??Ub@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFEC[h@q@lHMrAGtBCdDTnEHv@Br@Lr@TfARd@??Jh@Fj@T|@jAnEb@~AZbAJVFVBP`@fA`@tALT??F`@lAnEBJFRrBhH`DlL`@zAf@hCZrBZ|Bp@tF^|BRbAHB??Bn@fArEr@xBBFlD|N^rA^jA????lApF~AlGL|C?xCOzA????Yn@UhACz@BLLb@UXEFQLS`@W~@uErRYtB??i@jBKj@]bAiAhDaA~BuApCSb@cCvE[fA_@zA????a@nA[`AKn@?v@PZ@l@GPOV_@Pc@XiAtBw@xDgB~E[dB????k@fAiA~BeDrF??YLaAfBc@h@i@lA_AbBcArAc@t@}@zAg@p@M`@??_@ZY\\uChDeBzAuChCaBdAaBrA????{Al@iC`Bc@^_@p@@VK`@MPs@NWCWMIYKW@[DM@WGk@Ia@kCsEQYU]{AuB}DoEsB{A{DsB????k@u@sHeFkHqFwAiBs@{Ai@kBc@yCQuCUwCAYq@}Bw@}BuAgCe@k@",
+              "length": 217
+            },
+            "steps": [],
+            "routeShortName": "47",
+            "routeLongName": "Nicosia General Hospital - Makario Stadium Bus Station",
+            "duration": 900.0
+          },
+          {
+            "startTime": 1798870500000,
+            "endTime": 1798872182000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 2097.3,
+            "generalizedCost": 4837,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Archan. Michail - Lefkotheou Makariou Stadiou Ave.",
+              "stopId": "9:2837",
+              "stopCode": "191",
+              "lon": 33.3234199,
+              "lat": 35.146379,
+              "arrival": 1798870500000,
+              "departure": 1798870500000,
+              "zoneId": "2837",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Destination",
+              "lon": 33.3379,
+              "lat": 35.1592,
+              "arrival": 1798872182000,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "yoouEinkjEBEGISWW[{@cAuA_BKKg@k@sA}AgCuCw@w@CAm@g@c@Yk@_@y@a@WM_@O_Aa@oDyAYOu@_@mAw@_@YSQUS_@]OOsAgAcA}@s@s@Y[Y_@Ya@S]IO_@u@Q_@O_@GMOa@{@aAGKKSISUy@c@{AAIAO?K@GMi@Qe@EGM_@S_@OY]g@Wc@MIMEO?MBKHGHILWl@A?ECCCCAFOCAEACCCAFMTk@DMBSASAQAKBM?QAYISYi@]o@cAiBaAcBy@mA}@}@g@a@AAq@e@s@_@UI",
+              "length": 99
+            },
+            "steps": [
+              {
+                "distance": 1198.21,
+                "relativeDirection": "DEPART",
+                "streetName": "Archagelou Michail",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3234476,
+                "lat": 35.1463557,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 170.38,
+                "relativeDirection": "CONTINUE",
+                "streetName": "service road",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3313225,
+                "lat": 35.1548187,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 222.83,
+                "relativeDirection": "SLIGHTLY_LEFT",
+                "streetName": "bike path",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3328944,
+                "lat": 35.155562,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 505.88,
+                "relativeDirection": "UTURN_RIGHT",
+                "streetName": "bike path",
+                "absoluteDirection": "SOUTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.334,
+                "lat": 35.15696,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 1682.0
+          }
+        ],
+        "tooSloped": false,
+        "arrivedAtDestinationWithRentedBicycle": false
+      },
+      {
+        "duration": 2600,
+        "startTime": 1798871697000,
+        "endTime": 1798874297000,
+        "walkTime": 568,
+        "transitTime": 1560,
+        "waitingTime": 472,
+        "walkDistance": 563.07,
+        "walkLimitExceeded": false,
+        "generalizedCost": 4673,
+        "elevationLost": 0.0,
+        "elevationGained": 0.0,
+        "transfers": 1,
+        "fare": {
+          "fare": {},
+          "details": {},
+          "legProducts": [
+            {
+              "legIndices": [
+                1
+              ],
+              "products": [
+                {
+                  "id": "5:741_5007_7973_1",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 500,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "legIndices": [
+                3
+              ],
+              "products": [
+                {
+                  "id": "9:111",
+                  "name": "regular",
+                  "amount": {
+                    "cents": 270,
+                    "currency": {
+                      "currency": "EUR",
+                      "defaultFractionDigits": 2,
+                      "currencyCode": "EUR",
+                      "symbol": "\u20ac"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "legs": [
+          {
+            "startTime": 1798871697000,
+            "endTime": 1798871700000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 2.97,
+            "generalizedCost": 8,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Origin",
+              "lon": 33.3748,
+              "lat": 35.1266,
+              "departure": 1798871697000,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "Nicosia General Hospital - Intercity",
+              "stopId": "5:7973",
+              "stopCode": "3070",
+              "lon": 33.3748389,
+              "lat": 35.1265734,
+              "arrival": 1798871700000,
+              "departure": 1798871700000,
+              "zoneId": "7973",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "gtkuEuoujED???",
+              "length": 3
+            },
+            "steps": [
+              {
+                "distance": 2.97,
+                "relativeDirection": "DEPART",
+                "streetName": "bike path",
+                "absoluteDirection": "SOUTH",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3748336,
+                "lat": 35.1266001,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 3.0
+          },
+          {
+            "startTime": 1798871700000,
+            "endTime": 1798872600000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 7326.55,
+            "generalizedCost": 1500,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Limassol - Nicosia",
+            "agencyName": "INTERCITY",
+            "agencyUrl": "http://www.intercity-buses.com/",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "FF0000",
+            "routeType": 3,
+            "routeId": "5:50060012",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "NICOSIA",
+            "agencyId": "5:5",
+            "tripId": "5:19345711",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Nicosia General Hospital - Intercity",
+              "stopId": "5:7973",
+              "stopCode": "3070",
+              "lon": 33.3748389,
+              "lat": 35.1265734,
+              "arrival": 1798871700000,
+              "departure": 1798871700000,
+              "zoneId": "7973",
+              "stopIndex": 8,
+              "stopSequence": 8,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Dionysios Solomos Square",
+              "stopId": "5:1",
+              "stopCode": "1",
+              "lon": 33.3589423,
+              "lat": 35.1706704,
+              "arrival": 1798872600000,
+              "departure": 1798872600000,
+              "zoneId": "1",
+              "stopIndex": 14,
+              "stopSequence": 14,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Lemesou Ave. - Ellispontou",
+                "stopId": "5:339",
+                "stopCode": "441",
+                "lon": 33.3741868,
+                "lat": 35.1423645,
+                "arrival": 1798872000000,
+                "departure": 1798872000000,
+                "zoneId": "339",
+                "stopIndex": 9,
+                "stopSequence": 9,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Police Headquarters",
+                "stopId": "5:337",
+                "stopCode": "437",
+                "lon": 33.3740908,
+                "lat": 35.1477841,
+                "arrival": 1798872060000,
+                "departure": 1798872060000,
+                "zoneId": "337",
+                "stopIndex": 10,
+                "stopSequence": 10,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archiep. Makariou III Ave. - Ethnikis Frouras",
+                "stopId": "5:333",
+                "stopCode": "433",
+                "lon": 33.3740753,
+                "lat": 35.1563865,
+                "arrival": 1798872240000,
+                "departure": 1798872240000,
+                "zoneId": "333",
+                "stopIndex": 11,
+                "stopSequence": 11,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archiep. Makariou III Ave. - Dimofontos",
+                "stopId": "5:326",
+                "stopCode": "425",
+                "lon": 33.3654739,
+                "lat": 35.1627608,
+                "arrival": 1798872360000,
+                "departure": 1798872360000,
+                "zoneId": "326",
+                "stopIndex": 12,
+                "stopSequence": 12,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Archiep. Makariou III Ave. - Mnasiadou",
+                "stopId": "5:324",
+                "stopCode": "423",
+                "lon": 33.3621292,
+                "lat": 35.1662154,
+                "arrival": 1798872480000,
+                "departure": 1798872480000,
+                "zoneId": "324",
+                "stopIndex": 13,
+                "stopSequence": 13,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "atkuEuoujEd@Nd@ClAQPG^I~@]jAq@l@y@@UDODQJOLILENCZDj@\\@VB\\H\\ITIZ@j@`@~C?z@CXCZS`AQj@Sh@_DtFwBfE_BtCmC~Ek@zAUb@QZo@|As@xBq@~BAp@@RIjAQb@a@TE@GBI@AFECq@MKIS_@Aa@w@kB_AgCg@}@c@s@iA_CgAaCw@{CQ]MQyAoC_BoC}DgEWWoCeCaDqBwAk@mEiBuDq@_C[oFS_D@cCJO?Y?qBXcEp@eBb@????sAL}BZoBP_BBU@a@AI?Y?yCWsBQiAG{AAw@?a@@o@B????gFM{J_@aE]IA{E_A_@A]K[I}AYu@QaBCoAHEBKFaA\\_An@sBlBCF????wCjBcAd@OBi@Pa@L{Af@w@Va@Pg@N{Ab@[JQDQJg@TUJSRGJKLEJKRETGNKh@En@K`AEf@G`BEd@ANGd@[rBq@lCu@rCCDCDc@dAe@jAkAlB}@dB]l@IN????g@n@gAbAkAx@uCxBUP{C~A[TUXu@vA{@fBIR????IJOV[h@_@l@gA`BwCdDCF[VWV{CrCmAxAc@PoCNQBGCASY]UKGCICGGIA",
+              "length": 199
+            },
+            "steps": [],
+            "routeShortName": "25",
+            "routeLongName": "Limassol - Nicosia",
+            "duration": 900.0
+          },
+          {
+            "startTime": 1798872600000,
+            "endTime": 1798872728000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 125.38,
+            "generalizedCost": 317,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "Dionysios Solomos Square",
+              "stopId": "5:1",
+              "stopCode": "1",
+              "lon": 33.3589423,
+              "lat": 35.1706704,
+              "arrival": 1798872600000,
+              "departure": 1798872600000,
+              "zoneId": "1",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Dionysios Solomos Square C",
+              "stopId": "9:7421",
+              "stopCode": "992",
+              "lon": 33.3583747,
+              "lat": 35.1714385,
+              "arrival": 1798872728000,
+              "departure": 1798873200000,
+              "zoneId": "7421",
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "ugtuEklrjE??UKIC?@C@CD?DGBI@EBE@ECILEFQNEDSRKHDZ@BED??A@CG",
+              "length": 25
+            },
+            "steps": [
+              {
+                "distance": 20.98,
+                "relativeDirection": "DEPART",
+                "streetName": "Dionysios Solomos Square A",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3589426,
+                "lat": 35.1706703,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 29.91,
+                "relativeDirection": "CONTINUE",
+                "streetName": "path",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3590148,
+                "lat": 35.1708359,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 8.29,
+                "relativeDirection": "LEFT",
+                "streetName": "Kostaki Pantelidi",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3589078,
+                "lat": 35.1710548,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 5.37,
+                "relativeDirection": "CONTINUE",
+                "streetName": "Rigenis",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3588377,
+                "lat": 35.1711025,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 38.91,
+                "relativeDirection": "CONTINUE",
+                "streetName": "Rigenis",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3587968,
+                "lat": 35.1711373,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 15.85,
+                "relativeDirection": "LEFT",
+                "streetName": "path",
+                "absoluteDirection": "WEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3585398,
+                "lat": 35.1714169,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 6.09,
+                "relativeDirection": "RIGHT",
+                "streetName": "service road",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3583765,
+                "lat": 35.1713717,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 128.0
+          },
+          {
+            "startTime": 1798873200000,
+            "endTime": 1798873860000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 4057.23,
+            "generalizedCost": 1732,
+            "pathway": false,
+            "mode": "BUS",
+            "transitLeg": true,
+            "route": "Solomou Sq. - Makario Stadium",
+            "agencyName": "NPT",
+            "agencyUrl": "https://publictransport.com.cy",
+            "agencyTimeZoneOffset": 7200000,
+            "routeColor": "996600",
+            "routeType": 3,
+            "routeId": "9:130012",
+            "routeTextColor": "FFFFFF",
+            "interlineWithPreviousLeg": false,
+            "headsign": "Makario Stadium Bus Station",
+            "agencyId": "9:9",
+            "tripId": "9:19541171",
+            "serviceDate": "2027-01-02",
+            "from": {
+              "name": "Dionysios Solomos Square C",
+              "stopId": "9:7421",
+              "stopCode": "992",
+              "lon": 33.3583747,
+              "lat": 35.1714385,
+              "arrival": 1798872728000,
+              "departure": 1798873200000,
+              "zoneId": "7421",
+              "stopIndex": 0,
+              "stopSequence": 0,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "European University",
+              "stopId": "9:3670",
+              "stopCode": "1395",
+              "lon": 33.3379855,
+              "lat": 35.1590534,
+              "arrival": 1798873860000,
+              "departure": 1798873860000,
+              "zoneId": "3670",
+              "stopIndex": 9,
+              "stopSequence": 9,
+              "vertexType": "TRANSIT"
+            },
+            "intermediateStops": [
+              {
+                "name": "Evagorou Ave. - Vasileos Pavlou",
+                "stopId": "9:2",
+                "stopCode": "3",
+                "lon": 33.3568979,
+                "lat": 35.1677278,
+                "arrival": 1798873260000,
+                "departure": 1798873260000,
+                "zoneId": "2",
+                "stopIndex": 1,
+                "stopSequence": 1,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ministry of Finance",
+                "stopId": "9:3",
+                "stopCode": "4",
+                "lon": 33.3549472,
+                "lat": 35.1686262,
+                "arrival": 1798873320000,
+                "departure": 1798873320000,
+                "zoneId": "3",
+                "stopIndex": 2,
+                "stopSequence": 2,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Embassy of Greece",
+                "stopId": "9:4",
+                "stopCode": "5",
+                "lon": 33.3545276,
+                "lat": 35.1706383,
+                "arrival": 1798873380000,
+                "departure": 1798873380000,
+                "zoneId": "4",
+                "stopIndex": 3,
+                "stopSequence": 3,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Chilonos - Nechrou Avenue",
+                "stopId": "9:2702",
+                "stopCode": "6",
+                "lon": 33.3546861,
+                "lat": 35.1717199,
+                "arrival": 1798873380000,
+                "departure": 1798873380000,
+                "zoneId": "2702",
+                "stopIndex": 4,
+                "stopSequence": 4,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ministry of Health",
+                "stopId": "9:2790",
+                "stopCode": "132",
+                "lon": 33.3489216,
+                "lat": 35.1693651,
+                "arrival": 1798873560000,
+                "departure": 1798873560000,
+                "zoneId": "2790",
+                "stopIndex": 5,
+                "stopSequence": 5,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ministry of Transport Communications and Works",
+                "stopId": "9:2792",
+                "stopCode": "134",
+                "lon": 33.3447467,
+                "lat": 35.1688811,
+                "arrival": 1798873620000,
+                "departure": 1798873620000,
+                "zoneId": "2792",
+                "stopIndex": 6,
+                "stopSequence": 6,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Delfon - Metochiou",
+                "stopId": "9:2794",
+                "stopCode": "136",
+                "lon": 33.3417845,
+                "lat": 35.1669057,
+                "arrival": 1798873680000,
+                "departure": 1798873680000,
+                "zoneId": "2794",
+                "stopIndex": 7,
+                "stopSequence": 7,
+                "vertexType": "TRANSIT"
+              },
+              {
+                "name": "Ag. Prokopiou - Metochi Kikkou",
+                "stopId": "9:2796",
+                "stopCode": "138",
+                "lon": 33.3401901,
+                "lat": 35.1637542,
+                "arrival": 1798873740000,
+                "departure": 1798873740000,
+                "zoneId": "2796",
+                "stopIndex": 8,
+                "stopSequence": 8,
+                "vertexType": "TRANSIT"
+              }
+            ],
+            "legGeometry": {
+              "points": "mltuEyhrjEZOMWNo@HGxAR`AZ\\NJATEdCUJAREPIjAsA@DJRtAnDRj@DN?JJLLXV|@l@rA??BXNXd@fBl@jBFRHZFPCVGRMHODiABiBGw@E_@H????SIgBGW?u@Cc@EUl@YhBsBg@??]Q]M]KSGM@KJEIW[[MWx@??eCvGAJe@xA_@v@c@l@INKFSNKAc@PUVGRFf@hAbBRGZ?\\Ft@R`@R`AHf@FXBx@ZbAd@^Rb@RjC|@^KFAHZZrARr@JXHT??Rn@fA`DCtHD~E@zA??@R@`KLDtAj@xAn@bBn@xAb@JB??LFxB`AnIjDjBv@p@N??hErBzBxA~Av@b@RRHTNPB~@RbDn@z@J|@Pl@XXD",
+              "length": 132
+            },
+            "steps": [],
+            "routeShortName": "13",
+            "routeLongName": "Solomou Sq. - Makario Stadium",
+            "duration": 660.0
+          },
+          {
+            "startTime": 1798873860000,
+            "endTime": 1798874297000,
+            "departureDelay": 0,
+            "arrivalDelay": 0,
+            "realTime": false,
+            "distance": 434.72,
+            "generalizedCost": 1115,
+            "pathway": false,
+            "mode": "WALK",
+            "transitLeg": false,
+            "route": "",
+            "agencyTimeZoneOffset": 7200000,
+            "interlineWithPreviousLeg": false,
+            "from": {
+              "name": "European University",
+              "stopId": "9:3670",
+              "stopCode": "1395",
+              "lon": 33.3379855,
+              "lat": 35.1590534,
+              "arrival": 1798873860000,
+              "departure": 1798873860000,
+              "zoneId": "3670",
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Destination",
+              "lon": 33.3379,
+              "lat": 35.1592,
+              "arrival": 1798874297000,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "a_ruEkinjEADB@h@Xp@d@x@n@z@~@`@P?G[So@q@y@q@BEOMBEFDg@r@OIBIXPFD?CAAq@e@s@_@UI",
+              "length": 26
+            },
+            "steps": [
+              {
+                "distance": 144.38,
+                "relativeDirection": "DEPART",
+                "streetName": "Agiou Prokopiou",
+                "absoluteDirection": "SOUTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3379522,
+                "lat": 35.1590645,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 20.66,
+                "relativeDirection": "CONTINUE",
+                "streetName": "Archaggelou",
+                "absoluteDirection": "SOUTHWEST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": false,
+                "lon": 33.3370699,
+                "lat": 35.1579912,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 3.71,
+                "relativeDirection": "LEFT",
+                "streetName": "bike path",
+                "absoluteDirection": "EAST",
+                "stayOn": false,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3369774,
+                "lat": 35.1578215,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 92.67,
+                "relativeDirection": "LEFT",
+                "streetName": "bike path",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3370182,
+                "lat": 35.1578211,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 3.22,
+                "relativeDirection": "RIGHT",
+                "streetName": "path",
+                "absoluteDirection": "SOUTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3376194,
+                "lat": 35.1584912,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 20.4,
+                "relativeDirection": "LEFT",
+                "streetName": "steps",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3376483,
+                "lat": 35.1584744,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 32.79,
+                "relativeDirection": "HARD_RIGHT",
+                "streetName": "underpass",
+                "absoluteDirection": "NORTHWEST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3377102,
+                "lat": 35.1584938,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 9.9,
+                "relativeDirection": "RIGHT",
+                "streetName": "steps",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3374508,
+                "lat": 35.1586987,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 26.19,
+                "relativeDirection": "RIGHT",
+                "streetName": "path",
+                "absoluteDirection": "SOUTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3375084,
+                "lat": 35.1587743,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 1.37,
+                "relativeDirection": "LEFT",
+                "streetName": "service road",
+                "absoluteDirection": "EAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3374356,
+                "lat": 35.158586,
+                "elevation": "",
+                "walkingBike": false
+              },
+              {
+                "distance": 79.43,
+                "relativeDirection": "LEFT",
+                "streetName": "bike path",
+                "absoluteDirection": "NORTHEAST",
+                "stayOn": true,
+                "area": false,
+                "bogusName": true,
+                "lon": 33.3374505,
+                "lat": 35.1585839,
+                "elevation": "",
+                "walkingBike": false
+              }
+            ],
+            "rentedBike": false,
+            "walkingBike": false,
+            "duration": 437.0
+          }
+        ],
+        "tooSloped": false,
+        "arrivedAtDestinationWithRentedBicycle": false
+      }
+    ]
+  },
+  "metadata": {
+    "searchWindowUsed": 3000,
+    "nextDateTime": 1798871700000,
+    "prevDateTime": 1798865700000
+  },
+  "previousPageCursor": "MXxQUkVWSU9VU19QQUdFfDIwMjctMDEtMDJUMDQ6MzU6MDBafHwxaDEwbXxTVFJFRVRfQU5EX0FSUklWQUxfVElNRXx8fHx8fA==",
+  "nextPageCursor": "MXxORVhUX1BBR0V8MjAyNy0wMS0wMlQwNjozNTowMFp8fDFoMTBtfFNUUkVFVF9BTkRfQVJSSVZBTF9USU1FfHx8fHx8",
+  "debugOutput": {
+    "precalculationTime": 262600,
+    "directStreetRouterTime": 49282140,
+    "transitRouterTime": 474060886,
+    "filteringTime": 30839591,
+    "renderingTime": 6420490,
+    "totalTime": 560975801,
+    "transitRouterTimes": {
+      "tripPatternFilterTime": 16946651,
+      "accessEgressTime": 262516110,
+      "raptorSearchTime": 173496219,
+      "itineraryCreationTime": 21019970
+    }
+  },
+  "elevationMetadata": {
+    "ellipsoidToGeoidDifference": 21.294226332230746,
+    "geoidElevation": false
+  }
+}

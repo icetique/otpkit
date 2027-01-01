@@ -199,7 +199,8 @@ extension GraphQLItinerary {
             elevationLost: elevationLost ?? 0,
             elevationGained: elevationGained ?? 0,
             transfers: numberOfTransfers,
-            legs: legs.map { $0.toLeg() }
+            legs: legs.map { $0.toLeg() },
+            fare: nil
         )
     }
 }

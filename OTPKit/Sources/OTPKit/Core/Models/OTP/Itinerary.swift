@@ -56,6 +56,89 @@ public struct Itinerary: Codable, Hashable {
     /// Array of `Leg` objects representing individual segments of the itinerary.
     public let legs: [Leg]
 
+    /// OTP2 fare products for this itinerary, when the planner supplied `fare.legProducts`.
+    public let fare: ItineraryFare?
+
+    public init(
+        duration: Int,
+        startTime: Date,
+        endTime: Date,
+        walkTime: Int,
+        transitTime: Int,
+        waitingTime: Int,
+        walkDistance: Double,
+        walkLimitExceeded: Bool,
+        elevationLost: Double,
+        elevationGained: Double,
+        transfers: Int,
+        legs: [Leg],
+        fare: ItineraryFare? = nil
+    ) {
+        self.duration = duration
+        self.startTime = startTime
+        self.endTime = endTime
+        self.walkTime = walkTime
+        self.transitTime = transitTime
+        self.waitingTime = waitingTime
+        self.walkDistance = walkDistance
+        self.walkLimitExceeded = walkLimitExceeded
+        self.elevationLost = elevationLost
+        self.elevationGained = elevationGained
+        self.transfers = transfers
+        self.legs = legs
+        self.fare = fare
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        duration = try container.decode(Int.self, forKey: .duration)
+        startTime = try container.decode(Date.self, forKey: .startTime)
+        endTime = try container.decode(Date.self, forKey: .endTime)
+        walkTime = try container.decode(Int.self, forKey: .walkTime)
+        transitTime = try container.decode(Int.self, forKey: .transitTime)
+        waitingTime = try container.decode(Int.self, forKey: .waitingTime)
+        walkDistance = try container.decode(Double.self, forKey: .walkDistance)
+        walkLimitExceeded = try container.decode(Bool.self, forKey: .walkLimitExceeded)
+        elevationLost = try container.decode(Double.self, forKey: .elevationLost)
+        elevationGained = try container.decode(Double.self, forKey: .elevationGained)
+        transfers = try container.decode(Int.self, forKey: .transfers)
+        legs = try container.decode([Leg].self, forKey: .legs)
+        fare = try? container.decode(ItineraryFare.self, forKey: .fare)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(duration, forKey: .duration)
+        try container.encode(startTime, forKey: .startTime)
+        try container.encode(endTime, forKey: .endTime)
+        try container.encode(walkTime, forKey: .walkTime)
+        try container.encode(transitTime, forKey: .transitTime)
+        try container.encode(waitingTime, forKey: .waitingTime)
+        try container.encode(walkDistance, forKey: .walkDistance)
+        try container.encode(walkLimitExceeded, forKey: .walkLimitExceeded)
+        try container.encode(elevationLost, forKey: .elevationLost)
+        try container.encode(elevationGained, forKey: .elevationGained)
+        try container.encode(transfers, forKey: .transfers)
+        try container.encode(legs, forKey: .legs)
+        try container.encodeIfPresent(fare, forKey: .fare)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case duration
+        case startTime
+        case endTime
+        case walkTime
+        case transitTime
+        case waitingTime
+        case walkDistance
+        case walkLimitExceeded
+        case elevationLost
+        case elevationGained
+        case transfers
+        case legs
+        case fare
+    }
+
     /// Array of `Leg` objects with walk less than 1 minute in duration removed
     /// and consecutive legs with the same route merged.
     public var relevantLegs: [Leg] {
