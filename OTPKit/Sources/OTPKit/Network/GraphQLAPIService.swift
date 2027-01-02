@@ -44,18 +44,62 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
 
     /// Fetches a trip plan using a `TripPlanRequest`
     public func fetchPlan(_ request: TripPlanRequest) async throws -> OTPResponse {
-        let urlRequest = try makeGraphQLRequest(
-            query: Self.planQuery(includingVia: request.viaPoint != nil),
-            variables: Self.planVariables(for: request)
-        )
+        let includingVia = request.viaPoint != nil
+        let variables = Self.planVariables(for: request)
 
         Logger.main.info("Fetching trip plan via GraphQL: \(self.endpointURL.absoluteString)")
 
-        let data = try await dataLoader.validatedData(for: urlRequest)
+        do {
+            return try await performFetchPlan(
+                includingVia: includingVia,
+                includingFareFields: true,
+                variables: variables,
+                request: request
+            )
+        } catch let error as UnsupportedGraphQLFareFieldsError {
+            Logger.main.info("GraphQL fare fields rejected; retrying plan without fare selection")
+            return try await performFetchPlan(
+                includingVia: includingVia,
+                includingFareFields: false,
+                variables: variables,
+                request: request
+            )
+        }
+    }
+
+    /// Raised internally when the server rejects the fare portion of the plan query so `fetchPlan` can retry once.
+    private struct UnsupportedGraphQLFareFieldsError: Error {}
+
+    private func performFetchPlan(
+        includingVia: Bool,
+        includingFareFields: Bool,
+        variables: [String: Any],
+        request: TripPlanRequest
+    ) async throws -> OTPResponse {
+        let urlRequest = try makeGraphQLRequest(
+            query: Self.planQuery(includingVia: includingVia, includingFareFields: includingFareFields),
+            variables: variables
+        )
+
+        let (data, urlResponse) = try await dataLoader.data(for: urlRequest)
+        let statusCode = (urlResponse as? HTTPURLResponse)?.statusCode
+
+        if statusCode != 200 {
+            if includingFareFields, statusCode == 400,
+               Self.envelopeIndicatesUnsupportedFareFields(in: data) {
+                throw UnsupportedGraphQLFareFieldsError()
+            }
+            throw OTPKitError.invalidResponse(statusCode: statusCode)
+        }
+
         let envelope = try JSONDecoder.otpDecoder().decode(GraphQLEnvelope<GraphQLPlanData>.self, from: data)
 
-        if let firstError = envelope.errors?.first {
-            throw OTPKitError.apiError(firstError.message)
+        if let errors = envelope.errors, !errors.isEmpty {
+            if includingFareFields,
+               errors.allSatisfy({ Self.graphQLErrorMessageIndicatesUnsupportedFareFields($0.message) }) {
+                throw UnsupportedGraphQLFareFieldsError()
+            }
+            throw OTPKitError.apiError(errors[0].message)
         }
 
         guard let plan = envelope.data?.plan else {
@@ -67,6 +111,31 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
             plan: plan.toPlan(),
             error: plan.toErrorResponse()
         )
+    }
+
+    private static func envelopeIndicatesUnsupportedFareFields(in data: Data) -> Bool {
+        guard
+            let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let errors = object["errors"] as? [[String: Any]]
+        else {
+            return false
+        }
+
+        let messages = errors.compactMap { $0["message"] as? String }
+        return !messages.isEmpty
+            && messages.allSatisfy(graphQLErrorMessageIndicatesUnsupportedFareFields)
+    }
+
+    /// True when a GraphQL validation response indicates the plan document's fare selection is unsupported.
+    private static func graphQLErrorMessageIndicatesUnsupportedFareFields(_ message: String) -> Bool {
+        let normalized = message.lowercased()
+        guard normalized.contains("validation") || normalized.contains("cannot query field") else {
+            return false
+        }
+
+        return normalized.contains("fareproduct")
+            || normalized.contains("fare_product")
+            || normalized.contains("defaultfareproduct")
     }
 
     // MARK: - Vehicle Rentals
@@ -226,9 +295,24 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
     /// argument (with its `PlanViaLocationInput` type) only exists on OTP 2.7+ — a
     /// document that always declared it would break every plan request, transit
     /// included, against older 2.x servers.
-    static func planQuery(includingVia: Bool) -> String { // swiftlint:disable:this function_body_length
+    static func planQuery(includingVia: Bool, includingFareFields: Bool = true) -> String { // swiftlint:disable:this function_body_length
         let viaDeclaration = includingVia ? "\n      $via: [PlanViaLocationInput!]" : ""
         let viaArgument = includingVia ? "\n        via: $via" : ""
+        let fareSelection = includingFareFields ? """
+            fareProducts {
+              id
+              product {
+                id
+                name
+                ... on DefaultFareProduct {
+                  price {
+                    amount
+                    currency { code digits }
+                  }
+                }
+              }
+            }
+            """ : ""
         return """
     query TripPlan(
       $from: InputCoordinates!
@@ -297,20 +381,7 @@ public actor GraphQLAPIService: APIService, VehicleRentalService { // swiftlint:
             arrivalDelay
             headsign
             intermediatePlaces { name lon lat vertexType stop { gtfsId code } }
-            steps { distance streetName relativeDirection lon lat }
-            fareProducts {
-              id
-              product {
-                id
-                name
-                ... on DefaultFareProduct {
-                  price {
-                    amount
-                    currency { code digits }
-                  }
-                }
-              }
-            }
+            steps { distance streetName relativeDirection lon lat }\(fareSelection.isEmpty ? "" : "\n            \(fareSelection)")
           }
         }
       }

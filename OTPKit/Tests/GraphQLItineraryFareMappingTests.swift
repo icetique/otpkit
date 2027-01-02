@@ -72,6 +72,42 @@ final class GraphQLItineraryFareMappingTests: XCTestCase {
         XCTAssertEqual(group.products[0].amount?.cents, 770)
     }
 
+    func testConflictingUseId_thirdOccurrenceDoesNotRestore_invalidatedCharge() throws {
+        let itinerary = try decodeSyntheticItinerary(
+            fareRows: [
+                (0, "use-conflict", "ticket-a", 2.0),
+                (1, "use-conflict", "ticket-b", 3.0),
+                (2, "use-conflict", "ticket-a", 2.0),
+                (3, "use-ok", "other", 1.5)
+            ]
+        )
+        XCTAssertTrue(fareProducts(onLegIndex: 0, in: itinerary).isEmpty)
+        XCTAssertTrue(fareProducts(onLegIndex: 1, in: itinerary).isEmpty)
+        XCTAssertTrue(fareProducts(onLegIndex: 2, in: itinerary).isEmpty)
+
+        XCTAssertEqual(itinerary.fare?.legProducts.count, 1)
+        let group = try XCTUnwrap(itinerary.fare?.legProducts.first)
+        XCTAssertEqual(group.legIndices, [3])
+        XCTAssertEqual(group.products.first?.amount?.cents, 150)
+    }
+
+    func testMonetaryConversion_overflowYieldsNilAmount_keepsOtherFares() throws {
+        XCTAssertNil(
+            GraphQLItineraryFareBuilder.monetaryAmount(
+                from: GraphQLMoney(amount: Double(Int.max), currency: GraphQLCurrency(code: "EUR", digits: 2))
+            )
+        )
+
+        let itinerary = try decodeSyntheticItinerary(
+            fareRows: [
+                (0, "use-huge", "too-big", Double(Int.max)),
+                (1, "use-ok", "ok", 2.7)
+            ]
+        )
+        XCTAssertNil(fareProducts(onLegIndex: 0, in: itinerary).first?.amount)
+        XCTAssertEqual(fareProducts(onLegIndex: 1, in: itinerary).first?.amount?.cents, 270)
+    }
+
     func testSeparateCharges_sameProductId_differentUseIds() throws {
         let itinerary = try decodeSyntheticItinerary(
             fareRows: [

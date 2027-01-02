@@ -47,6 +47,7 @@ enum GraphQLItineraryFareBuilder {
   /// Groups `FareProductUse` rows by use id when present; otherwise each row is its own charge.
     static func buildItineraryFare(legs: [GraphQLLeg]) -> ItineraryFare? {
         var byUseID: [String: UseCharge] = [:]
+        var invalidatedUseIDs: Set<String> = []
         var unkeyedCharges: [UseCharge] = []
 
         for (legIndex, leg) in legs.enumerated() {
@@ -57,8 +58,12 @@ enum GraphQLItineraryFareBuilder {
                 guard let product = fareProduct(from: use) else { continue }
 
                 if let useID = use.id?.trimmingCharacters(in: .whitespacesAndNewlines), !useID.isEmpty {
+                    if invalidatedUseIDs.contains(useID) {
+                        continue
+                    }
                     if var existing = byUseID[useID] {
                         if !sameProductIdentity(existing.product, product) {
+                            invalidatedUseIDs.insert(useID)
                             byUseID.removeValue(forKey: useID)
                             continue
                         }
@@ -123,7 +128,8 @@ enum GraphQLItineraryFareBuilder {
         let scaled = money.amount * scale
         guard scaled.isFinite else { return nil }
 
-        let cents = Int(scaled.rounded())
+        let rounded = scaled.rounded()
+        guard let cents = Int(exactly: rounded) else { return nil }
         let code = money.currency?.code
         let currency = FareCurrency(
             currency: code,
