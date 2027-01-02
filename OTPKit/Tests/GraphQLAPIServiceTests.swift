@@ -62,6 +62,7 @@ class GraphQLAPIServiceTests: OTPTestCase {
         let payload = try XCTUnwrap(try JSONSerialization.jsonObject(with: body) as? [String: Any])
         let query = try XCTUnwrap(payload["query"] as? String)
         XCTAssertTrue(query.contains("plan("))
+        XCTAssertTrue(query.contains("fareProducts"))
 
         let variables = try XCTUnwrap(payload["variables"] as? [String: Any])
         let from = try XCTUnwrap(variables["from"] as? [String: Any])
@@ -474,6 +475,94 @@ class GraphQLAPIServiceTests: OTPTestCase {
         XCTAssertNil(error.id)
     }
 
+    func testFetchPlanRetriesWithoutFareFieldsWhenServerRejectsFareSelection() async throws {
+        let fareValidationError = """
+        {"errors":[{"message":"Validation error (FieldUndefined@[plan/itineraries/legs/fareProducts]) : Field 'fareProducts' in type 'Leg' is undefined"}]}
+        """
+        let success = Fixtures.loadData(file: "graphql_plan_success.json")
+
+        mockDataLoader.mock(
+            data: Data(fareValidationError.utf8),
+            matcher: { request in
+                guard let query = Self.graphQLQuery(from: request) else { return false }
+                return query.contains("fareProducts")
+            }
+        )
+        mockDataLoader.mock(
+            data: success,
+            matcher: { request in
+                guard let query = Self.graphQLQuery(from: request) else { return false }
+                return !query.contains("fareProducts")
+            }
+        )
+
+        let tripRequest = createTripPlanRequest()
+        let response = try await service.fetchPlan(tripRequest)
+
+        XCTAssertNil(response.error)
+        let plan = try XCTUnwrap(response.plan)
+        XCTAssertFalse(plan.itineraries.isEmpty)
+        XCTAssertNil(plan.itineraries[0].fare)
+
+        XCTAssertEqual(mockDataLoader.fulfilledRequestCount, 2)
+        let lastQuery = try XCTUnwrap(Self.graphQLQuery(from: try XCTUnwrap(mockDataLoader.lastRequest)))
+        XCTAssertFalse(lastQuery.contains("fareProducts"))
+
+        let lastVariables = try XCTUnwrap(
+            try JSONSerialization.jsonObject(with: try XCTUnwrap(mockDataLoader.lastRequest?.httpBody)) as? [String: Any]
+        )["variables"] as? [String: Any]
+        XCTAssertEqual(lastVariables?["date"] as? String, "05-10-2024")
+        XCTAssertEqual(lastVariables?["time"] as? String, "8:00 AM")
+    }
+
+    func testFetchPlanRetriesOnHTTP400WhenFareSelectionRejected() async throws {
+        let fareValidationError = """
+        {"errors":[{"message":"Validation error (FieldUndefined@[plan/itineraries/legs/fareProducts]) : Field 'fareProducts' in type 'Leg' is undefined"}]}
+        """
+        let success = Fixtures.loadData(file: "graphql_plan_success.json")
+
+        mockDataLoader.mock(response: MockDataResponse(
+            data: Data(fareValidationError.utf8),
+            urlResponse: mockDataLoader.buildURLResponse(
+                URL: URL(string: "https://sound-transit-otp.ibi-transit.com/otp/gtfs/v1")!,
+                statusCode: 400
+            ),
+            error: nil
+        ) { request in
+            Self.graphQLQuery(from: request)?.contains("fareProducts") == true
+        })
+        mockDataLoader.mock(
+            data: success,
+            matcher: { request in
+                Self.graphQLQuery(from: request)?.contains("fareProducts") == false
+            }
+        )
+
+        let response = try await service.fetchPlan(createTripPlanRequest())
+        XCTAssertFalse(try XCTUnwrap(response.plan).itineraries.isEmpty)
+        XCTAssertNil(try XCTUnwrap(response.plan).itineraries[0].fare)
+        XCTAssertEqual(mockDataLoader.fulfilledRequestCount, 2)
+    }
+
+    func testFetchPlanDoesNotRetryWhenGraphQLErrorUnrelatedToFareFields() async throws {
+        let errorJSON = """
+        {"errors":[{"message":"Validation error (FieldUndefined@[plan]) : Field 'plan' is undefined"}]}
+        """
+        mockDataLoader.mockResponse(data: Data(errorJSON.utf8))
+
+        do {
+            _ = try await service.fetchPlan(createTripPlanRequest())
+            XCTFail("Expected fetchPlan to throw")
+        } catch let error as OTPKitError {
+            guard case .apiError(let message, _) = error else {
+                return XCTFail("Expected apiError, got \(error)")
+            }
+            XCTAssertTrue(message.contains("Field 'plan'"))
+        }
+
+        XCTAssertEqual(mockDataLoader.fulfilledRequestCount, 1)
+    }
+
     func testFetchPlanThrowsOnTopLevelGraphQLError() async throws {
         let errorJSON = """
         {"errors":[{"message":"Validation error (FieldUndefined@[plan]) : Field 'plan' is undefined"}]}
@@ -509,6 +598,17 @@ class GraphQLAPIServiceTests: OTPTestCase {
 // MARK: - Test Helpers
 
 private extension GraphQLAPIServiceTests {
+    static func graphQLQuery(from request: URLRequest) -> String? {
+        guard
+            let body = request.httpBody,
+            let payload = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
+            let query = payload["query"] as? String
+        else {
+            return nil
+        }
+        return query
+    }
+
     static let testDate = DateFormatter.tripDateFormatter.date(from: "05-10-2024")!
     static let testTime = DateFormatter.tripAPITimeFormatter.date(from: "08:00")!
 

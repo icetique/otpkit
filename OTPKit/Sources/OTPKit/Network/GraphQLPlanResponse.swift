@@ -79,6 +79,49 @@ struct GraphQLLeg: Decodable {
     let intermediatePlaces: [GraphQLPlace]?
     let steps: [GraphQLStep]?
     let trip: GraphQLTrip?
+    /// OTP2 Fares v2 uses attached per leg; absent on older GraphQL deployments.
+    let fareProducts: [LossyGraphQLFareProductUse]?
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        startTime = try container.decode(Date.self, forKey: .startTime)
+        endTime = try container.decode(Date.self, forKey: .endTime)
+        mode = try container.decode(String.self, forKey: .mode)
+        route = try container.decodeIfPresent(GraphQLRoute.self, forKey: .route)
+        from = try container.decode(GraphQLPlace.self, forKey: .from)
+        to = try container.decode(GraphQLPlace.self, forKey: .to)
+        legGeometry = try container.decodeIfPresent(GraphQLLegGeometry.self, forKey: .legGeometry)
+        distance = try container.decode(Double.self, forKey: .distance)
+        transitLeg = try container.decodeIfPresent(Bool.self, forKey: .transitLeg)
+        rentedBike = try container.decodeIfPresent(Bool.self, forKey: .rentedBike)
+        duration = try container.decode(Double.self, forKey: .duration)
+        realTime = try container.decodeIfPresent(Bool.self, forKey: .realTime)
+        departureDelay = try container.decodeIfPresent(Int.self, forKey: .departureDelay)
+        arrivalDelay = try container.decodeIfPresent(Int.self, forKey: .arrivalDelay)
+        headsign = try container.decodeIfPresent(String.self, forKey: .headsign)
+        intermediatePlaces = try container.decodeIfPresent([GraphQLPlace].self, forKey: .intermediatePlaces)
+        steps = try container.decodeIfPresent([GraphQLStep].self, forKey: .steps)
+        trip = try container.decodeIfPresent(GraphQLTrip.self, forKey: .trip)
+        fareProducts = try? container.decode([LossyGraphQLFareProductUse].self, forKey: .fareProducts)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case startTime, endTime, mode, route, from, to, legGeometry, distance, transitLeg, rentedBike
+        case duration, realTime, departureDelay, arrivalDelay, headsign, intermediatePlaces, steps, trip
+        case fareProducts
+    }
+
+    var decodedFareProducts: [GraphQLFareProductUse] {
+        fareProducts?.compactMap(\.value) ?? []
+    }
+}
+
+struct LossyGraphQLFareProductUse: Decodable {
+    let value: GraphQLFareProductUse?
+
+    init(from decoder: Decoder) throws {
+        value = try? GraphQLFareProductUse(from: decoder)
+    }
 }
 
 struct GraphQLRoute: Decodable {
@@ -187,7 +230,10 @@ extension GraphQLRoutingError {
 
 extension GraphQLItinerary {
     func toItinerary() -> Itinerary {
-        Itinerary(
+        let mappedLegs = legs.map { $0.toLeg() }
+        let fare = GraphQLItineraryFareBuilder.buildItineraryFare(legs: legs)
+
+        return Itinerary(
             duration: duration,
             startTime: startTime,
             endTime: endTime,
@@ -199,8 +245,8 @@ extension GraphQLItinerary {
             elevationLost: elevationLost ?? 0,
             elevationGained: elevationGained ?? 0,
             transfers: numberOfTransfers,
-            legs: legs.map { $0.toLeg() },
-            fare: nil
+            legs: mappedLegs,
+            fare: fare
         )
     }
 }

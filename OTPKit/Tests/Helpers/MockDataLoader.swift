@@ -53,6 +53,8 @@ class MockTask: URLSessionDataTask, @unchecked Sendable {
 class MockDataLoader: NSObject, URLDataLoader {
     var mockResponses = [MockDataResponse]()
     var lastRequest: URLRequest?
+    /// Increments on every `data(for:)` invocation, including failed matches before `fatalError`.
+    var fulfilledRequestCount = 0
 
     let testName: String
 
@@ -72,6 +74,7 @@ class MockDataLoader: NSObject, URLDataLoader {
     }
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        fulfilledRequestCount += 1
         lastRequest = request
 
         guard let response = matchResponse(to: request) else {
